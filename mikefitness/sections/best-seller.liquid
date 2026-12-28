@@ -1,0 +1,597 @@
+<style>
+
+  /* =====================
+     SECTION BASE
+  ===================== */
+  .bsp-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+  }
+
+  /* =====================
+     HEADER ROW
+  ===================== */
+  .bsp-header-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    margin-bottom: 28px;
+  }
+
+  .bsp-heading-{{ section.id }} {
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+    line-height: 1;
+  }
+
+  .bsp-heading-{{ section.id }} em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .bsp-view-more-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ section.settings.heading_color }};
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+
+  .bsp-view-more-{{ section.id }}:hover { opacity: 1; }
+
+  .bsp-view-more-{{ section.id }} svg {
+    width: 20px;
+    height: 20px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    padding: 3px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     SCROLL TRACK
+  ===================== */
+  .bsp-track-wrap-{{ section.id }} {
+    position: relative;
+    padding: 0 40px;
+  }
+
+  .bsp-track-{{ section.id }} {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    align-items: stretch;
+  }
+
+  .bsp-track-{{ section.id }}::-webkit-scrollbar { display: none; }
+
+  /* =====================
+     PRODUCT CARD
+  ===================== */
+  .bsp-card-{{ section.id }} {
+    flex: 0 0 {{ section.settings.card_width }}px;
+    background: {{ section.settings.card_bg }};
+    border: 1px solid white;
+    border-radius: {{ section.settings.card_radius }}px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative;
+  }
+
+  .bsp-card-{{ section.id }}:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  /* Image container */
+  .bsp-card-img-{{ section.id }} {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    overflow: hidden;
+    background: {{ section.settings.img_bg }};
+  }
+
+  .bsp-card-img-{{ section.id }} img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform 0.5s ease;
+  }
+
+  .bsp-card-{{ section.id }}:hover .bsp-card-img-{{ section.id }} img {
+    transform: scale(1.05);
+  }
+
+  /* Badges */
+  .bsp-badges-{{ section.id }} {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 2;
+  }
+
+  .bsp-badge-{{ section.id }} {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 4px 9px;
+    border-radius: 3px;
+    line-height: 1.4;
+  }
+
+  .bsp-badge--label-{{ section.id }} {
+    background: #111;
+    color: #fff;
+  }
+
+  .bsp-badge--sale-{{ section.id }} {
+    background: {{ section.settings.accent_color }};
+    color: #000;
+  }
+
+  /* Card body */
+  .bsp-card-body-{{ section.id }} {
+    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  /* Reviews */
+  .bsp-reviews-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.55;
+  }
+
+  .bsp-star-{{ section.id }} {
+    color: #f59e0b;
+    font-size: 13px;
+  }
+
+  /* Title */
+  .bsp-card-title-{{ section.id }} {
+    font-size: 14px;
+    font-weight: 700;
+    color: {{ section.settings.heading_color }};
+    line-height: 1.35;
+    margin: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Price */
+  .bsp-price-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .bsp-price-current-{{ section.id }} {
+    font-size: 15px;
+    font-weight: 800;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .bsp-price-compare-{{ section.id }} {
+    font-size: 13px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+
+  /* Add to cart / Shop Now button */
+  .bsp-card-btn-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 11px 16px;
+    background: {{ section.settings.btn_bg }};
+    color: {{ section.settings.btn_color }};
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    width: 100%;
+  }
+
+  .bsp-card-btn-{{ section.id }}:hover {
+    background:  {{ section.settings.accent_color }};
+    cursor: pointer;
+    transform: translateY(-1px);
+  }
+
+  /* =====================
+     ARROW BUTTONS
+  ===================== */
+  .bsp-arrow-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.14);
+    z-index: 10;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .bsp-arrow-{{ section.id }}:hover {
+    background: {{ section.settings.accent_color }};
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .bsp-arrow-prev-{{ section.id }} { left: 0; }
+  .bsp-arrow-next-{{ section.id }} { right: 0; }
+
+  .bsp-arrow-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #111;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .bsp-arrow-{{ section.id }}:hover svg { stroke: #000; }
+  .bsp-arrow-{{ section.id }}.hidden { display: none; }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .bsp-header-{{ section.id }},
+    .bsp-track-wrap-{{ section.id }} { padding: 0 16px; }
+
+    .bsp-heading-{{ section.id }} { font-size: {{ section.settings.heading_size | times: 0.75 | round }}px; }
+
+    .bsp-card-{{ section.id }} {
+      flex: 0 0 {{ section.settings.card_width | times: 0.7 | round }}px;
+    }
+
+    .bsp-arrow-{{ section.id }} { display: none; }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .bsp-card-{{ section.id }} {
+      flex: 0 0 {{ section.settings.card_width | times: 0.82 | round }}px;
+    }
+  }
+
+</style>
+
+{%- liquid
+  assign product_list = section.settings.collection.products
+  if section.settings.product_source == 'manual'
+    assign product_list = section.blocks | map: 'settings' | map: 'product'
+  endif
+-%}
+
+<section class="bsp-section-{{ section.id }}">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  <div class="bsp-header-{{ section.id }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="bsp-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.view_more_label != blank and section.settings.view_more_url != blank -%}
+      <a href="{{ section.settings.view_more_url }}" class="bsp-view-more-{{ section.id }}">
+        {{ section.settings.view_more_label }}
+        <svg viewBox="0 0 16 16"><path d="M6 4l4 4-4 4"/></svg>
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} SCROLL TRACK {%- endcomment -%}
+  <div class="bsp-track-wrap-{{ section.id }}">
+
+    <button class="bsp-arrow-{{ section.id }} bsp-arrow-prev-{{ section.id }} hidden" id="bsp-prev-{{ section.id }}" aria-label="Previous">
+      <svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg>
+    </button>
+
+    <div class="bsp-track-{{ section.id }}" id="bsp-track-{{ section.id }}">
+
+      {%- if section.settings.product_source == 'collection' -%}
+
+        {%- for product in section.settings.collection.products limit: section.settings.products_limit -%}
+          {%- liquid
+            assign on_sale = false
+            if product.compare_at_price > product.price
+              assign on_sale = true
+            endif
+            assign save_pct = 0
+            if on_sale and product.compare_at_price > 0
+              assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+            endif
+          -%}
+          <a href="{{ product.url }}" class="bsp-card-{{ section.id }}">
+
+            <div class="bsp-card-img-{{ section.id }}">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 600 | image_tag:
+                  loading: 'lazy',
+                  alt: product.title,
+                  width: 300,
+                  height: 300
+                }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag }}
+              {%- endif -%}
+
+              <div class="bsp-badges-{{ section.id }}">
+                {%- if product.metafields.custom.badge != blank -%}
+                  <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">{{ product.metafields.custom.badge }}</span>
+                {%- elsif product.tags contains 'best-seller' or product.tags contains 'Best Seller' -%}
+                  <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">Best Seller</span>
+                {%- elsif product.tags contains 'new' or product.tags contains 'New' -%}
+                  <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">New</span>
+                {%- endif -%}
+                {%- if on_sale -%}
+                  <span class="bsp-badge-{{ section.id }} bsp-badge--sale-{{ section.id }}">Save {{ save_pct }}%</span>
+                {%- elsif product.tags contains 'clearance' or product.tags contains 'Clearance' -%}
+                  <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">Clearance</span>
+                {%- endif -%}
+              </div>
+            </div>
+
+            <div class="bsp-card-body-{{ section.id }}">
+              {%- if section.settings.show_reviews -%}
+                <div class="bsp-reviews-{{ section.id }}">
+                  <span class="bsp-star-{{ section.id }}">★</span>
+                  <span>{{ product.metafields.reviews.rating.value | default: '' }}</span>
+                  {%- if product.metafields.reviews.rating_count.value != blank -%}
+                    <span>{{ product.metafields.reviews.rating_count.value }} reviews</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+              <p class="bsp-card-title-{{ section.id }}">{{ product.title }}</p>
+
+              <div class="bsp-price-{{ section.id }}">
+                <span class="bsp-price-current-{{ section.id }}">
+                  {%- if product.price_varies -%}From {%- endif -%}
+                  {{ product.price | money }}
+                </span>
+                {%- if on_sale -%}
+                  <span class="bsp-price-compare-{{ section.id }}">{{ product.compare_at_price | money }}</span>
+                {%- endif -%}
+              </div>
+
+              {%- if section.settings.show_btn -%}
+                <span class="bsp-card-btn-{{ section.id }}">{{ section.settings.btn_label }}</span>
+              {%- endif -%}
+            </div>
+
+          </a>
+        {%- else -%}
+          <p style="color:{{ section.settings.text_color }};padding:0 16px;opacity:0.5;">Select a collection in the theme editor to display products.</p>
+        {%- endfor -%}
+
+      {%- else -%}
+
+        {%- comment -%} MANUAL PRODUCTS from blocks {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'product' -%}
+            {%- assign product = block.settings.product -%}
+            {%- if product != blank -%}
+              {%- liquid
+                assign on_sale = false
+                if product.compare_at_price > product.price
+                  assign on_sale = true
+                endif
+                assign save_pct = 0
+                if on_sale and product.compare_at_price > 0
+                  assign save_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price
+                endif
+              -%}
+              <a href="{{ product.url }}" class="bsp-card-{{ section.id }}" {{ block.shopify_attributes }}>
+
+                <div class="bsp-card-img-{{ section.id }}">
+                  {%- if product.featured_image -%}
+                    {{ product.featured_image | image_url: width: 600 | image_tag:
+                      loading: 'lazy',
+                      alt: product.title,
+                      width: 300,
+                      height: 300
+                    }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+
+                  <div class="bsp-badges-{{ section.id }}">
+                    {%- if block.settings.badge != blank -%}
+                      <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">{{ block.settings.badge }}</span>
+                    {%- elsif product.tags contains 'best-seller' or product.tags contains 'Best Seller' -%}
+                      <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">Best Seller</span>
+                    {%- endif -%}
+                    {%- if on_sale -%}
+                      <span class="bsp-badge-{{ section.id }} bsp-badge--sale-{{ section.id }}">Save {{ save_pct }}%</span>
+                    {%- elsif product.tags contains 'clearance' or product.tags contains 'Clearance' -%}
+                      <span class="bsp-badge-{{ section.id }} bsp-badge--label-{{ section.id }}">Clearance</span>
+                    {%- endif -%}
+                  </div>
+                </div>
+
+                <div class="bsp-card-body-{{ section.id }}">
+                  {%- if section.settings.show_reviews -%}
+                    <div class="bsp-reviews-{{ section.id }}">
+                      <span class="bsp-star-{{ section.id }}">★</span>
+                      <span>{{ product.metafields.reviews.rating.value | default: '' }}</span>
+                      {%- if product.metafields.reviews.rating_count.value != blank -%}
+                        <span>{{ product.metafields.reviews.rating_count.value }} reviews</span>
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+
+                  <p class="bsp-card-title-{{ section.id }}">{{ product.title }}</p>
+
+                  <div class="bsp-price-{{ section.id }}">
+                    <span class="bsp-price-current-{{ section.id }}">
+                      {%- if product.price_varies -%}From {%- endif -%}
+                      {{ product.price | money }}
+                    </span>
+                    {%- if on_sale -%}
+                      <span class="bsp-price-compare-{{ section.id }}">{{ product.compare_at_price | money }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  {%- if section.settings.show_btn -%}
+                    <span class="bsp-card-btn-{{ section.id }}">{{ section.settings.btn_label }}</span>
+                  {%- endif -%}
+                </div>
+
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+      {%- endif -%}
+
+    </div>
+
+    <button class="bsp-arrow-{{ section.id }} bsp-arrow-next-{{ section.id }}" id="bsp-next-{{ section.id }}" aria-label="Next">
+      <svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg>
+    </button>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  const track   = document.getElementById('bsp-track-{{ section.id }}');
+  const btnPrev = document.getElementById('bsp-prev-{{ section.id }}');
+  const btnNext = document.getElementById('bsp-next-{{ section.id }}');
+  if (!track) return;
+
+  function getScrollAmount() {
+    const card = track.querySelector('.bsp-card-{{ section.id }}');
+    return card ? (card.offsetWidth + 16) * 2 : 600;
+  }
+
+  function updateArrows() {
+    const atStart = track.scrollLeft <= 4;
+    const atEnd   = track.scrollLeft + track.offsetWidth >= track.scrollWidth - 4;
+    btnPrev.classList.toggle('hidden', atStart);
+    btnNext.classList.toggle('hidden', atEnd);
+  }
+
+  btnNext.addEventListener('click', () => track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' }));
+  btnPrev.addEventListener('click', () => track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' }));
+  track.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Best Sellers",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "badge", "label": "Badge label (optional)", "info": "e.g. Best Seller, New, Staff Pick. Leave blank to auto-detect from product tags." }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Best Sellers" },
+    { "type": "range", "id": "heading_size", "min": 18, "max": 60, "step": 2, "unit": "px", "label": "Heading size", "default": 32 },
+    { "type": "text", "id": "view_more_label", "label": "View more label", "default": "View more" },
+    { "type": "url", "id": "view_more_url", "label": "View more URL" },
+    { "type": "header", "content": "Products" },
+    {
+      "type": "select",
+      "id": "product_source",
+      "label": "Product source",
+      "options": [
+        { "value": "collection", "label": "From a collection (automatic)" },
+        { "value": "manual", "label": "Manual (pick products)" }
+      ],
+      "default": "collection",
+      "info": "Collection mode pulls products automatically. Manual mode lets you pick specific products using blocks below."
+    },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used when source is set to 'From a collection'" },
+    { "type": "range", "id": "products_limit", "min": 4, "max": 20, "step": 1, "label": "Max products to show", "default": 10 },
+    { "type": "header", "content": "Card" },
+    { "type": "range", "id": "card_width", "min": 180, "max": 400, "step": 10, "unit": "px", "label": "Card width", "default": 280 },
+    { "type": "range", "id": "card_radius", "min": 0, "max": 20, "step": 2, "unit": "px", "label": "Card border radius", "default": 8 },
+    { "type": "checkbox", "id": "show_reviews", "label": "Show review count", "default": true },
+    { "type": "checkbox", "id": "show_btn", "label": "Show button on card", "default": true },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#ffffff" },
+    { "type": "color", "id": "img_bg", "label": "Image background", "default": "#f4f4f4" },
+    { "type": "color", "id": "heading_color", "label": "Heading & title color", "default": "#111111" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#444444" },
+    { "type": "color", "id": "accent_color", "label": "Accent / price color", "default": "#F5C400" },
+    { "type": "color", "id": "btn_bg", "label": "Button background", "default": "#111111" },
+    { "type": "color", "id": "btn_color", "label": "Button text color", "default": "#ffffff" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 }
+  ],
+  "presets": [
+    {
+      "name": "Best Sellers",
+      "settings": { "product_source": "collection" }
+    }
+  ]
+}
+{% endschema %}

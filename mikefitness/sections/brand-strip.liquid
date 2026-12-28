@@ -1,0 +1,317 @@
+<style>
+
+  /* =====================
+     SECTION BASE
+  ===================== */
+  .bws-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* =====================
+     HEADER
+  ===================== */
+  .bws-header-{{ section.id }} {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 40px;
+  }
+
+  .bws-eyebrow-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+    opacity: 0.45;
+    margin-bottom: 0;
+  }
+
+  .bws-eyebrow-{{ section.id }}::before,
+  .bws-eyebrow-{{ section.id }}::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: {{ section.settings.text_color }};
+    opacity: 0.3;
+  }
+
+  .bws-heading-{{ section.id }} {
+    font-size: clamp(22px, 3vw, {{ section.settings.heading_size }}px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: {{ section.settings.heading_color }};
+    margin: 12px 0 0 0;
+    line-height: 1.1;
+  }
+
+  .bws-heading-{{ section.id }} em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* =====================
+     MARQUEE TRACK
+  ===================== */
+  .bws-marquee-outer-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fade edges */
+  .bws-marquee-outer-{{ section.id }}::before,
+  .bws-marquee-outer-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .bws-marquee-outer-{{ section.id }}::before {
+    left: 0;
+    background: linear-gradient(to right, {{ section.settings.bg_color }}, transparent);
+  }
+
+  .bws-marquee-outer-{{ section.id }}::after {
+    right: 0;
+    background: linear-gradient(to left, {{ section.settings.bg_color }}, transparent);
+  }
+
+  .bws-marquee-track-{{ section.id }} {
+    display: flex;
+    width: max-content;
+    animation: bws-scroll-{{ section.id }} {{ section.settings.scroll_speed }}s linear infinite;
+  }
+
+  .bws-marquee-track-{{ section.id }}:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes bws-scroll-{{ section.id }} {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* =====================
+     BRAND ITEM
+  ===================== */
+  .bws-brand-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 48px;
+    height: {{ section.settings.strip_height }}px;
+    flex-shrink: 0;
+    position: relative;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  /* Separator dot */
+  .bws-brand-{{ section.id }}::after {
+    content: '·';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: {{ section.settings.accent_color }};
+    opacity: 0.3;
+    font-size: 20px;
+    pointer-events: none;
+  }
+
+  /* Logo image mode */
+  .bws-brand-{{ section.id }} img {
+    height: {{ section.settings.logo_height }}px;
+    width: auto;
+    max-width: 140px;
+    object-fit: contain;
+    filter: {{ section.settings.logo_filter }};
+    opacity: {{ section.settings.logo_opacity | divided_by: 100.0 }};
+    transition: filter 0.3s ease, opacity 0.3s ease;
+    display: block;
+  }
+
+  .bws-brand-{{ section.id }}:hover img {
+    filter: none;
+    opacity: 1;
+  }
+
+  /* Text fallback mode */
+  .bws-brand-text-{{ section.id }} {
+    font-size: {{ section.settings.text_brand_size }}px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: {{ section.settings.heading_color }};
+    opacity: {{ section.settings.logo_opacity | divided_by: 100.0 }};
+    white-space: nowrap;
+    transition: opacity 0.3s, color 0.3s;
+  }
+
+  .bws-brand-{{ section.id }}:hover .bws-brand-text-{{ section.id }} {
+    opacity: 1;
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .bws-header-{{ section.id }} { padding: 0 16px; margin-bottom: 28px; }
+    .bws-brand-{{ section.id }} { padding: 0 28px; }
+    .bws-marquee-outer-{{ section.id }}::before,
+    .bws-marquee-outer-{{ section.id }}::after { width: 48px; }
+  }
+
+</style>
+
+<section class="bws-section-{{ section.id }}">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+    <div class="bws-header-{{ section.id }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="bws-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="bws-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} MARQUEE {%- endcomment -%}
+  <div class="bws-marquee-outer-{{ section.id }}">
+    <div class="bws-marquee-track-{{ section.id }}" id="bws-track-{{ section.id }}">
+
+      {%- comment -%} First pass {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <a
+            href="{{ block.settings.url | default: '#' }}"
+            class="bws-brand-{{ section.id }}"
+            aria-label="{{ block.settings.name }}"
+            {{ block.shopify_attributes }}
+            {% unless block.settings.url != blank %}style="cursor:default;pointer-events:none"{% endunless %}
+          >
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: width: 300 | image_tag:
+                loading: 'lazy',
+                alt: block.settings.name,
+                width: 140,
+                height: section.settings.logo_height
+              }}
+            {%- else -%}
+              <span class="bws-brand-text-{{ section.id }}">{{ block.settings.name }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- comment -%} Duplicate pass for seamless loop {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <a
+            href="{{ block.settings.url | default: '#' }}"
+            class="bws-brand-{{ section.id }}"
+            aria-label="{{ block.settings.name }}"
+            aria-hidden="true"
+            tabindex="-1"
+            {% unless block.settings.url != blank %}style="cursor:default;pointer-events:none"{% endunless %}
+          >
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: width: 300 | image_tag:
+                loading: 'lazy',
+                alt: block.settings.name,
+                width: 140,
+                height: section.settings.logo_height
+              }}
+            {%- else -%}
+              <span class="bws-brand-text-{{ section.id }}">{{ block.settings.name }}</span>
+            {%- endif -%}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "Brands We Carry",
+  "tag": "div",
+  "max_blocks": 20,
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand name", "default": "Brand Name", "info": "Shown as text if no logo uploaded" },
+        { "type": "image_picker", "id": "logo", "label": "Brand logo", "info": "Upload a PNG with transparent background for best results" },
+        { "type": "url", "id": "url", "label": "Link to brand collection (optional)" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow text", "default": "Authorized Dealer" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Brands We <em>Carry</em>" },
+    { "type": "range", "id": "heading_size", "min": 18, "max": 56, "step": 2, "unit": "px", "label": "Heading size", "default": 36 },
+    { "type": "header", "content": "Strip" },
+    { "type": "range", "id": "strip_height", "min": 60, "max": 160, "step": 4, "unit": "px", "label": "Strip height", "default": 100 },
+    { "type": "range", "id": "logo_height", "min": 24, "max": 80, "step": 4, "unit": "px", "label": "Logo height", "default": 44 },
+    { "type": "range", "id": "scroll_speed", "min": 10, "max": 60, "step": 2, "unit": "s", "label": "Scroll speed (lower = faster)", "default": 28 },
+    { "type": "range", "id": "logo_opacity", "min": 20, "max": 100, "step": 5, "label": "Logo opacity (resting)", "default": 55 },
+    {
+      "type": "select",
+      "id": "logo_filter",
+      "label": "Logo color treatment",
+      "options": [
+        { "value": "grayscale(1) brightness(2)", "label": "White (grayscale + bright)" },
+        { "value": "grayscale(1)", "label": "Grayscale" },
+        { "value": "grayscale(1) invert(1)", "label": "Inverted" },
+        { "value": "none", "label": "Original color" }
+      ],
+      "default": "grayscale(1) brightness(2)"
+    },
+    { "type": "range", "id": "text_brand_size", "min": 14, "max": 32, "step": 2, "unit": "px", "label": "Text brand size (no logo)", "default": 22 },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Background color", "default": "#0a0a0a" },
+    { "type": "color", "id": "heading_color", "label": "Heading & text color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Eyebrow color", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#F5C400" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 56 }
+  ],
+  "presets": [
+    {
+      "name": "Brands We Carry",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "Marcy" } },
+        { "type": "brand", "settings": { "name": "Body Solid" } },
+        { "type": "brand", "settings": { "name": "BodyKore" } },
+        { "type": "brand", "settings": { "name": "Major Fitness" } },
+        { "type": "brand", "settings": { "name": "Vesta" } },
+        { "type": "brand", "settings": { "name": "Harbinger" } },
+        { "type": "brand", "settings": { "name": "Schiek" } },
+        { "type": "brand", "settings": { "name": "TKO" } },
+        { "type": "brand", "settings": { "name": "SKLZ" } },
+        { "type": "brand", "settings": { "name": "Wright" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,441 @@
+<style>
+
+  /* =====================
+     SECTION BASE
+  ===================== */
+  .wbm-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle diagonal texture lines */
+  .wbm-section-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.018) 40px,
+      rgba(255,255,255,0.018) 41px
+    );
+    pointer-events: none;
+  }
+
+  /* =====================
+     INNER WRAPPER
+  ===================== */
+  .wbm-inner-{{ section.id }} {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* =====================
+     HEADER
+  ===================== */
+  .wbm-header-{{ section.id }} {
+    text-align: {{ section.settings.heading_align }};
+    margin-bottom: 56px;
+  }
+
+  .wbm-eyebrow-{{ section.id }} {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 14px;
+    padding: 6px 14px;
+    border: 1px solid {{ section.settings.accent_color }};
+    border-radius: 2px;
+  }
+
+  .wbm-heading-{{ section.id }} {
+    font-size: clamp(28px, 4vw, {{ section.settings.heading_size }}px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 16px 0;
+    line-height: 1.1;
+  }
+
+  .wbm-heading-{{ section.id }} em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+
+  .wbm-subheading-{{ section.id }} {
+    font-size: 16px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.7;
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* =====================
+     GRID
+  ===================== */
+  .wbm-grid-{{ section.id }} {
+    display: grid;
+    grid-template-columns: repeat({{ section.settings.columns }}, 1fr);
+    gap: 2px;
+  }
+
+  /* =====================
+     CARD
+  ===================== */
+  .wbm-card-{{ section.id }} {
+    position: relative;
+    padding: 40px 32px;
+    background: {{ section.settings.card_bg }};
+    transition: background 0.3s ease;
+    overflow: hidden;
+  }
+
+  /* Accent bar on top */
+  .wbm-card-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: {{ section.settings.accent_color }};
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+
+  .wbm-card-{{ section.id }}:hover::before {
+    transform: scaleX(1);
+  }
+
+  .wbm-card-{{ section.id }}:hover {
+    background: {{ section.settings.card_hover_bg }};
+  }
+
+  /* =====================
+     ICON
+  ===================== */
+  .wbm-icon-wrap-{{ section.id }} {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    background: {{ section.settings.accent_color }}18;
+    border: 1px solid {{ section.settings.accent_color }}33;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+  }
+
+  .wbm-card-{{ section.id }}:hover .wbm-icon-wrap-{{ section.id }} {
+    background: {{ section.settings.accent_color }}30;
+    border-color: {{ section.settings.accent_color }}66;
+  }
+
+  .wbm-icon-wrap-{{ section.id }} svg {
+    width: 26px;
+    height: 26px;
+    stroke: {{ section.settings.accent_color }};
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     CARD TEXT
+  ===================== */
+  .wbm-card-title-{{ section.id }} {
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 12px 0;
+    line-height: 1.3;
+  }
+
+  .wbm-card-desc-{{ section.id }} {
+    font-size: 14px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.7;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* =====================
+     BOTTOM CTA STRIP
+  ===================== */
+  .wbm-cta-strip-{{ section.id }} {
+    margin-top: 56px;
+    text-align: center;
+  }
+
+  .wbm-cta-btn-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: {{ section.settings.accent_color }};
+    color: #000;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 2px;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .wbm-cta-btn-{{ section.id }}:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+
+  .wbm-cta-btn-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    stroke: #000;
+    fill: none;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     TABLET
+  ===================== */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .wbm-grid-{{ section.id }} {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+    .wbm-card-{{ section.id }} { padding: 32px 24px; }
+  }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .wbm-inner-{{ section.id }} { padding: 0 16px; }
+    .wbm-header-{{ section.id }} { margin-bottom: 32px; }
+    .wbm-grid-{{ section.id }} { grid-template-columns: 1fr !important; gap: 2px; }
+    .wbm-card-{{ section.id }} { padding: 28px 20px; }
+    .wbm-subheading-{{ section.id }} { font-size: 14px; }
+  }
+
+</style>
+
+{%- comment -%} SVG ICON LIBRARY — mapped by block setting {%- endcomment -%}
+{%- capture icon_expert -%}
+<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M16 3.5c1.5.8 2.5 2.3 2.5 4S17.5 11 16 12"/></svg>
+{%- endcapture -%}
+{%- capture icon_try -%}
+<svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+{%- endcapture -%}
+{%- capture icon_delivery -%}
+<svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+{%- endcapture -%}
+{%- capture icon_hsa -%}
+<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M7 15h2m4 0h4"/></svg>
+{%- endcapture -%}
+{%- capture icon_warranty -%}
+<svg viewBox="0 0 24 24"><path d="M12 2L3 7v6c0 5 4 9.3 9 10 5-.7 9-5 9-10V7z"/><path d="M9 12l2 2 4-4"/></svg>
+{%- endcapture -%}
+{%- capture icon_price -%}
+<svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 1 0 0 7h5a3.5 3.5 0 1 1 0 7H6"/></svg>
+{%- endcapture -%}
+{%- capture icon_local -%}
+<svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+{%- endcapture -%}
+{%- capture icon_support -%}
+<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+{%- endcapture -%}
+
+{%- assign icon_map = 'expert,try,delivery,hsa,warranty,price,local,support' | split: ',' -%}
+
+<section class="wbm-section-{{ section.id }}">
+  <div class="wbm-inner-{{ section.id }}">
+
+    {%- comment -%} HEADER {%- endcomment -%}
+    <div class="wbm-header-{{ section.id }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <div class="wbm-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</div>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="wbm-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="wbm-subheading-{{ section.id }}">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} CARDS GRID {%- endcomment -%}
+    <div class="wbm-grid-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'reason' -%}
+
+          {%- comment -%} Pick icon SVG {%- endcomment -%}
+          {%- assign icon_key = block.settings.icon -%}
+          {%- if icon_key == 'expert' %}{%- assign icon_svg = icon_expert -%}
+          {%- elsif icon_key == 'try' %}{%- assign icon_svg = icon_try -%}
+          {%- elsif icon_key == 'delivery' %}{%- assign icon_svg = icon_delivery -%}
+          {%- elsif icon_key == 'hsa' %}{%- assign icon_svg = icon_hsa -%}
+          {%- elsif icon_key == 'warranty' %}{%- assign icon_svg = icon_warranty -%}
+          {%- elsif icon_key == 'price' %}{%- assign icon_svg = icon_price -%}
+          {%- elsif icon_key == 'local' %}{%- assign icon_svg = icon_local -%}
+          {%- else %}{%- assign icon_svg = icon_support -%}
+          {%- endif -%}
+
+          <div class="wbm-card-{{ section.id }}" {{ block.shopify_attributes }}>
+            <div class="wbm-icon-wrap-{{ section.id }}">
+              {{ icon_svg }}
+            </div>
+            {%- if block.settings.title != blank -%}
+              <p class="wbm-card-title-{{ section.id }}">{{ block.settings.title }}</p>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="wbm-card-desc-{{ section.id }}">{{ block.settings.description }}</p>
+            {%- endif -%}
+          </div>
+
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- comment -%} CTA STRIP {%- endcomment -%}
+    {%- if section.settings.cta_label != blank and section.settings.cta_url != blank -%}
+      <div class="wbm-cta-strip-{{ section.id }}">
+        <a href="{{ section.settings.cta_url }}" class="wbm-cta-btn-{{ section.id }}">
+          {{ section.settings.cta_label }}
+          <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Why Buy From Us",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "reason",
+      "name": "Reason",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "expert", "label": "Expert Advice (person)" },
+            { "value": "try", "label": "Try Before You Buy (home)" },
+            { "value": "delivery", "label": "Local Delivery & Setup (truck)" },
+            { "value": "hsa", "label": "HSA / FSA Accepted (card)" },
+            { "value": "warranty", "label": "Warranty & Support (shield)" },
+            { "value": "price", "label": "Best Price (dollar)" },
+            { "value": "local", "label": "Local Store (map pin)" },
+            { "value": "support", "label": "After-Sales Support (phone)" }
+          ],
+          "default": "expert"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Expert Advice" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Our staff are fitness equipment specialists — not commission-based salespeople. We help you find exactly what fits your space, budget, and goals." }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "The Mike's Difference" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why Buy From <em>Mike's</em>?" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "We're not Amazon. We're not a big box store. We're fitness equipment specialists who actually care about your purchase." },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "Heading alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns (desktop)",
+      "options": [
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "4"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0d0d0d" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#161616" },
+    { "type": "color", "id": "card_hover_bg", "label": "Card hover background", "default": "#1e1e1e" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Body text color", "default": "#ffffff" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#F5C400" },
+    { "type": "header", "content": "Heading Size" },
+    { "type": "range", "id": "heading_size", "min": 24, "max": 72, "step": 2, "unit": "px", "label": "Heading size", "default": 48 },
+    { "type": "header", "content": "CTA Button" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Visit Our Showroom" },
+    { "type": "url", "id": "cta_url", "label": "Button URL" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 80 }
+  ],
+  "presets": [
+    {
+      "name": "Why Buy From Us",
+      "blocks": [
+        {
+          "type": "reason",
+          "settings": {
+            "icon": "expert",
+            "title": "Hands-On Expert Advice",
+            "description": "Our staff are fitness equipment specialists — not commission-based salespeople. We match you to the right machine for your space, goals, and budget."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "icon": "try",
+            "title": "Try Before You Buy",
+            "description": "Visit our showroom and test the equipment in person before committing. No other online retailer can offer you that confidence."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "icon": "delivery",
+            "title": "Local Delivery & Setup",
+            "description": "We deliver, assemble, and place your equipment exactly where you want it. No curbside drops, no confusing instructions, no stress."
+          }
+        },
+        {
+          "type": "reason",
+          "settings": {
+            "icon": "hsa",
+            "title": "HSA / FSA Accepted",
+            "description": "Use your tax-advantaged health savings account to purchase qualifying fitness equipment — a benefit most retailers can't offer."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

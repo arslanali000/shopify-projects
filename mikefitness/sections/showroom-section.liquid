@@ -1,0 +1,464 @@
+<style>
+
+  /* =====================
+     SECTION BASE
+  ===================== */
+  .sr-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background texture */
+  .sr-section-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+
+  /* =====================
+     INNER WRAPPER
+  ===================== */
+  .sr-inner-{{ section.id }} {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* =====================
+     EYEBROW
+  ===================== */
+  .sr-eyebrow-{{ section.id }} {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    border: 1px solid {{ section.settings.accent_color }};
+    border-radius: 2px;
+    padding: 6px 14px;
+    margin-bottom: 20px;
+  }
+
+  /* =====================
+     LAYOUT — 60/40 split
+  ===================== */
+  .sr-layout-{{ section.id }} {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    min-height: {{ section.settings.section_height }}px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* =====================
+     LEFT — Photo
+  ===================== */
+  .sr-photo-col-{{ section.id }} {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sr-photo-col-{{ section.id }} img,
+  .sr-photo-col-{{ section.id }} .placeholder-svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease;
+  }
+
+  .sr-photo-col-{{ section.id }}:hover img {
+    transform: scale(1.03);
+  }
+
+  /* Gold corner accent */
+  .sr-photo-col-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    border-top: 3px solid {{ section.settings.accent_color }};
+    border-left: 3px solid {{ section.settings.accent_color }};
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Photo badge */
+  .sr-photo-badge-{{ section.id }} {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    z-index: 3;
+    background: {{ section.settings.accent_color }};
+    color: #000;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+
+  /* =====================
+     RIGHT — Info Panel
+  ===================== */
+  .sr-info-col-{{ section.id }} {
+    background: {{ section.settings.panel_bg }};
+    padding: 52px 44px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 36px;
+    border-left: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Heading */
+  .sr-heading-{{ section.id }} {
+    font-size: clamp(26px, 3vw, {{ section.settings.heading_size }}px);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: {{ section.settings.heading_color }};
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .sr-heading-{{ section.id }} em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* Info blocks */
+  .sr-info-blocks-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .sr-info-block-{{ section.id }} {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .sr-info-icon-{{ section.id }} {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: {{ section.settings.accent_color }}15;
+    border: 1px solid {{ section.settings.accent_color }}30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+
+  .sr-info-icon-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    stroke: {{ section.settings.accent_color }};
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-info-label-{{ section.id }} {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin: 0 0 4px 0;
+  }
+
+  .sr-info-value-{{ section.id }} {
+    font-size: 14px;
+    color: {{ section.settings.text_color }};
+    line-height: 1.7;
+    margin: 0;
+    opacity: 0.85;
+  }
+
+  .sr-info-value-{{ section.id }} a {
+    color: {{ section.settings.text_color }};
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .sr-info-value-{{ section.id }} a:hover {
+    color: {{ section.settings.accent_color }};
+    opacity: 1;
+  }
+
+  /* Divider */
+  .sr-divider-{{ section.id }} {
+    height: 1px;
+    background: rgba(255,255,255,0.07);
+    margin: 0;
+  }
+
+  /* Buttons */
+  .sr-btns-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sr-btn-primary-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: {{ section.settings.accent_color }};
+    color: #000;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    padding: 15px 24px;
+    border-radius: 2px;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .sr-btn-primary-{{ section.id }}:hover {
+    opacity: 0.88;
+    transform: translateY(-2px);
+  }
+
+  .sr-btn-primary-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    stroke: #000;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sr-btn-secondary-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: transparent;
+    color: {{ section.settings.text_color }};
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .sr-btn-secondary-{{ section.id }}:hover {
+    border-color: {{ section.settings.accent_color }};
+    color: {{ section.settings.accent_color }};
+  }
+
+  .sr-btn-secondary-{{ section.id }} svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     TABLET
+  ===================== */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .sr-layout-{{ section.id }} {
+      grid-template-columns: 1fr 340px;
+    }
+    .sr-info-col-{{ section.id }} { padding: 36px 28px; gap: 24px; }
+  }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .sr-inner-{{ section.id }} { padding: 0; }
+
+    .sr-layout-{{ section.id }} {
+      grid-template-columns: 1fr;
+      min-height: unset;
+    }
+
+    .sr-photo-col-{{ section.id }} {
+      height: 260px;
+    }
+
+    .sr-info-col-{{ section.id }} {
+      padding: 32px 20px;
+      gap: 24px;
+      border-left: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .sr-btns-{{ section.id }} { flex-direction: column; }
+  }
+
+</style>
+
+<section class="sr-section-{{ section.id }}">
+  <div class="sr-inner-{{ section.id }}">
+
+    <div class="sr-layout-{{ section.id }}">
+
+      {%- comment -%} LEFT — Showroom Photo {%- endcomment -%}
+      <div class="sr-photo-col-{{ section.id }}">
+        {%- if section.settings.showroom_image != blank -%}
+          {{ section.settings.showroom_image | image_url: width: 1200 | image_tag:
+            loading: 'lazy',
+            alt: section.settings.heading,
+            width: 800,
+            height: 600
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        {%- if section.settings.photo_badge != blank -%}
+          <span class="sr-photo-badge-{{ section.id }}">{{ section.settings.photo_badge }}</span>
+        {%- endif -%}
+      </div>
+
+      {%- comment -%} RIGHT — Info Panel {%- endcomment -%}
+      <div class="sr-info-col-{{ section.id }}">
+
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="sr-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 class="sr-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+
+        <div class="sr-info-blocks-{{ section.id }}">
+
+          {%- comment -%} Address {%- endcomment -%}
+          {%- if section.settings.address != blank -%}
+            <div class="sr-info-block-{{ section.id }}">
+              <div class="sr-info-icon-{{ section.id }}">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <p class="sr-info-label-{{ section.id }}">Address</p>
+                <p class="sr-info-value-{{ section.id }}">{{ section.settings.address | newline_to_br }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Hours {%- endcomment -%}
+          {%- if section.settings.hours != blank -%}
+            <div class="sr-info-block-{{ section.id }}">
+              <div class="sr-info-icon-{{ section.id }}">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <p class="sr-info-label-{{ section.id }}">Showroom Hours</p>
+                <p class="sr-info-value-{{ section.id }}">{{ section.settings.hours | newline_to_br }}</p>
+              </div>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Phone {%- endcomment -%}
+          {%- if section.settings.phone != blank -%}
+            <div class="sr-info-block-{{ section.id }}">
+              <div class="sr-info-icon-{{ section.id }}">
+                <svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7A2 2 0 0 1 22 16.9z"/></svg>
+              </div>
+              <div>
+                <p class="sr-info-label-{{ section.id }}">Phone</p>
+                <p class="sr-info-value-{{ section.id }}">
+                  <a href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a>
+                </p>
+              </div>
+            </div>
+          {%- endif -%}
+
+        </div>
+
+        <div class="sr-divider-{{ section.id }}"></div>
+
+        {%- comment -%} Buttons {%- endcomment -%}
+        <div class="sr-btns-{{ section.id }}">
+          {%- if section.settings.directions_url != blank -%}
+            <a href="{{ section.settings.directions_url }}" target="_blank" rel="noopener" class="sr-btn-primary-{{ section.id }}">
+              <svg viewBox="0 0 24 24"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              {{ section.settings.directions_label | default: 'Get Directions' }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.appointment_url != blank -%}
+            <a href="{{ section.settings.appointment_url }}" class="sr-btn-secondary-{{ section.id }}">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              {{ section.settings.appointment_label | default: 'Book a Showroom Visit' }}
+            </a>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Showroom",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "showroom_image", "label": "Showroom photo" },
+    { "type": "text", "id": "photo_badge", "label": "Photo badge text", "default": "Now Open" },
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Come See Us In Person" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Visit Our <em>Showroom</em>" },
+    { "type": "range", "id": "heading_size", "min": 20, "max": 60, "step": 2, "unit": "px", "label": "Heading size", "default": 40 },
+    { "type": "header", "content": "Contact Info" },
+    { "type": "textarea", "id": "address", "label": "Address", "default": "123 Fitness Ave\nYour City, State 00000" },
+    { "type": "textarea", "id": "hours", "label": "Showroom hours", "default": "Mon – Fri: 9:00am – 6:00pm\nSat: 10:00am – 5:00pm\nSun: Closed" },
+    { "type": "text", "id": "phone", "label": "Phone number" },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "directions_label", "label": "Directions button label", "default": "Get Directions" },
+    { "type": "url", "id": "directions_url", "label": "Directions URL (Google Maps link)" },
+    { "type": "text", "id": "appointment_label", "label": "Appointment button label", "default": "Book a Showroom Visit" },
+    { "type": "url", "id": "appointment_url", "label": "Appointment URL" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0d0d0d" },
+    { "type": "color", "id": "panel_bg", "label": "Info panel background", "default": "#111111" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Text color", "default": "#cccccc" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#F5C400" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "section_height", "min": 300, "max": 700, "step": 20, "unit": "px", "label": "Section height (desktop)", "default": 500 },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 60 }
+  ],
+  "presets": [
+    { "name": "Showroom" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,420 @@
+<style>
+  /* =====================
+     SECTION WRAPPER
+  ===================== */
+  .sbc-section-{{ section.id }} {
+    
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    background: {{ section.settings.bg_color }};
+  }
+
+  /* =====================
+     HEADER ROW
+  ===================== */
+  .sbc-header-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding: 0 40px;
+  }
+
+  .sbc-heading-{{ section.id }} {
+    font-family: "Archivo Black", sans-serif;
+    font-size: {{ section.settings.heading_size }}px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+  }
+
+  .sbc-heading-{{ section.id }} span {
+    color: {{ section.settings.heading_accent_color }};
+  }
+
+  .sbc-link-btn-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: {{ section.settings.heading_color }};
+    text-decoration: none;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 999px;
+    padding: 8px 16px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .sbc-link-btn-{{ section.id }}:hover {
+    background: {{ section.settings.heading_color }};
+    color: {{ section.settings.bg_color }};
+  }
+
+  /* =====================
+     SCROLL TRACK
+  ===================== */
+  .sbc-track-wrap-{{ section.id }} {
+    position: relative;
+    padding: 0 40px;
+  }
+
+  .sbc-track-{{ section.id }} {
+    display: flex;
+    gap: {{ section.settings.card_gap }}px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+
+  .sbc-track-{{ section.id }}::-webkit-scrollbar { display: none; }
+
+  /* =====================
+     CATEGORY CARD
+  ===================== */
+  .sbc-card-{{ section.id }} {
+    position: relative;
+    flex: 0 0 {{ section.settings.card_width }}px;
+    height: {{ section.settings.card_height }}px;
+    border-radius: {{ section.settings.card_radius }}px;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+    border: 1px solid {{ section.settings.heading_accent_color }};
+
+  }
+
+  .sbc-card-{{ section.id }} img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+  }
+
+  .sbc-card-{{ section.id }}:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Dark overlay */
+  .sbc-card-{{ section.id }}::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,{{ section.settings.overlay_bottom }}) 0%,
+      rgba(0,0,0,{{ section.settings.overlay_top }}) 100%
+    );
+    transition: opacity 0.3s ease;
+  }
+
+  .sbc-card-{{ section.id }}:hover::after {
+    opacity: 0.85;
+  }
+
+  /* Card label */
+  .sbc-card-label-{{ section.id }} {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 24px 20px;
+    text-align: {{ section.settings.label_align }};
+  }
+
+  .sbc-card-title-{{ section.id }} {
+    display: block;
+    font-family: "Archivo Black", sans-serif;
+    font-size: {{ section.settings.label_size }}px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: {{ section.settings.label_color }};
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+  }
+
+  .sbc-card-cta-{{ section.id }} {
+    font-family: "Archivo Black", sans-serif;
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: {{ section.settings.label_color }};
+    border-bottom: 1px solid {{ section.settings.label_color }};
+    padding-bottom: 2px;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .sbc-card-{{ section.id }}:hover .sbc-card-cta-{{ section.id }} {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* =====================
+     ARROW BUTTONS
+  ===================== */
+  .sbc-arrow-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .sbc-arrow-{{ section.id }}:hover {
+    background: {{ section.settings.heading_accent_color }};
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .sbc-arrow-prev-{{ section.id }} { left: 0; }
+  .sbc-arrow-next-{{ section.id }} { right: 0; }
+
+  .sbc-arrow-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: #111;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sbc-arrow-{{ section.id }}:hover svg { stroke: #fff; }
+
+  /* Hide arrows when not needed */
+  .sbc-arrow-{{ section.id }}.hidden { display: none; }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .sbc-header-{{ section.id }},
+    .sbc-track-wrap-{{ section.id }} { padding: 0 16px; }
+
+    .sbc-heading-{{ section.id }} { font-size: {{ section.settings.heading_size | times: 0.7 | round }}px; }
+
+    .sbc-card-{{ section.id }} {
+      flex: 0 0 {{ section.settings.card_width | times: 0.65 | round }}px;
+      height: {{ section.settings.card_height | times: 0.75 | round }}px;
+    }
+
+    .sbc-arrow-{{ section.id }} { display: none; }
+  }
+
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    .sbc-card-{{ section.id }} {
+      flex: 0 0 {{ section.settings.card_width | times: 0.8 | round }}px;
+      height: {{ section.settings.card_height | times: 0.85 | round }}px;
+    }
+  }
+</style>
+
+<section class="sbc-section-{{ section.id }}">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  <div class="sbc-header-{{ section.id }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="sbc-heading-{{ section.id }}">
+        {%- if section.settings.heading_highlight != blank -%}
+          <span>{{ section.settings.heading_highlight }}</span> {{ section.settings.heading }}
+        {%- else -%}
+          {{ section.settings.heading }}
+        {%- endif -%}
+      </h2>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank and section.settings.button_url != blank -%}
+      <a href="{{ section.settings.button_url }}" class="sbc-link-btn-{{ section.id }}">
+        {{ section.settings.button_label }}
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 7h10M8 3l4 4-4 4"/>
+        </svg>
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} SCROLL TRACK {%- endcomment -%}
+  <div class="sbc-track-wrap-{{ section.id }}">
+
+    <button class="sbc-arrow-{{ section.id }} sbc-arrow-prev-{{ section.id }} hidden" aria-label="Previous" id="sbc-prev-{{ section.id }}">
+      <svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg>
+    </button>
+
+    <div class="sbc-track-{{ section.id }}" id="sbc-track-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <a
+            href="{{ block.settings.url }}"
+            class="sbc-card-{{ section.id }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag:
+                loading: 'lazy',
+                alt: block.settings.title,
+                width: section.settings.card_width,
+                height: section.settings.card_height
+              }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag: 'sbc-placeholder' }}
+            {%- endif -%}
+
+            <div class="sbc-card-label-{{ section.id }}">
+              {%- if block.settings.title != blank -%}
+                <span class="sbc-card-title-{{ section.id }}">{{ block.settings.title }}</span>
+              {%- endif -%}
+              {%- if block.settings.cta != blank -%}
+                <span class="sbc-card-cta-{{ section.id }}">{{ block.settings.cta }}</span>
+              {%- endif -%}
+            </div>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <button class="sbc-arrow-{{ section.id }} sbc-arrow-next-{{ section.id }}" aria-label="Next" id="sbc-next-{{ section.id }}">
+      <svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg>
+    </button>
+
+  </div>
+</section>
+
+<script>
+(function() {
+  const track   = document.getElementById('sbc-track-{{ section.id }}');
+  const btnPrev = document.getElementById('sbc-prev-{{ section.id }}');
+  const btnNext = document.getElementById('sbc-next-{{ section.id }}');
+  if (!track) return;
+
+  function getScrollAmount() {
+    const card = track.querySelector('.sbc-card-{{ section.id }}');
+    return card ? card.offsetWidth + {{ section.settings.card_gap }} : 400;
+  }
+
+  function updateArrows() {
+    const atStart = track.scrollLeft <= 4;
+    const atEnd   = track.scrollLeft + track.offsetWidth >= track.scrollWidth - 4;
+    btnPrev.classList.toggle('hidden', atStart);
+    btnNext.classList.toggle('hidden', atEnd);
+  }
+
+  btnNext.addEventListener('click', () => {
+    track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+  });
+
+  btnPrev.addEventListener('click', () => {
+    track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Shop By Category",
+  "tag": "div",
+  "class": "shopify-section",
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Background image" },
+        { "type": "text", "id": "title", "label": "Category title", "default": "Category Name" },
+        { "type": "text", "id": "cta", "label": "Hover CTA text", "default": "Shop Now" },
+        { "type": "url", "id": "url", "label": "Link URL" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "heading_highlight", "label": "Heading accent word", "default": "SHOP", "info": "This word appears in accent color" },
+    { "type": "text", "id": "heading", "label": "Heading rest of text", "default": "BY CATEGORY" },
+    { "type": "range", "id": "heading_size", "min": 16, "max": 60, "step": 2, "unit": "px", "label": "Heading size", "default": 28 },
+    { "type": "text", "id": "button_label", "label": "Top-right button label", "default": "Shopping Guide" },
+    { "type": "url", "id": "button_url", "label": "Top-right button URL" },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#ffffff" },
+    { "type": "color", "id": "heading_color", "label": "Heading color", "default": "#111111" },
+    { "type": "color", "id": "heading_accent_color", "label": "Heading accent color", "default": "#F5C400" },
+    { "type": "color", "id": "label_color", "label": "Card text color", "default": "#ffffff" },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "card_width", "min": 200, "max": 600, "step": 10, "unit": "px", "label": "Card width", "default": 400 },
+    { "type": "range", "id": "card_height", "min": 200, "max": 700, "step": 10, "unit": "px", "label": "Card height", "default": 480 },
+    { "type": "range", "id": "card_gap", "min": 8, "max": 40, "step": 2, "unit": "px", "label": "Gap between cards", "default": 16 },
+    { "type": "range", "id": "card_radius", "min": 0, "max": 24, "step": 2, "unit": "px", "label": "Card border radius", "default": 8 },
+    { "type": "range", "id": "label_size", "min": 12, "max": 40, "step": 2, "unit": "px", "label": "Card title size", "default": 22 },
+    {
+      "type": "select",
+      "id": "label_align",
+      "label": "Card text alignment",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ],
+      "default": "center"
+    },
+    { "type": "header", "content": "Overlay" },
+    {
+      "type": "select",
+      "id": "overlay_bottom",
+      "label": "Overlay strength (bottom)",
+      "options": [
+        { "value": "0.4", "label": "Light" },
+        { "value": "0.6", "label": "Medium" },
+        { "value": "0.8", "label": "Dark" }
+      ],
+      "default": "0.6"
+    },
+    {
+      "type": "select",
+      "id": "overlay_top",
+      "label": "Overlay strength (top)",
+      "options": [
+        { "value": "0", "label": "None" },
+        { "value": "0.2", "label": "Light" },
+        { "value": "0.4", "label": "Medium" }
+      ],
+      "default": "0.2"
+    },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding top", "default": 48 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Padding bottom", "default": 48 }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Category",
+      "blocks": [
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" },
+        { "type": "category" }
+      ]
+    }
+  ]
+}
+{% endschema %}

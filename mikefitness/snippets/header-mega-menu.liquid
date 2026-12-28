@@ -1,0 +1,471 @@
+{% comment %}
+  Renders a megamenu for the header.
+  Layout: Subcollection links (left) | 2 Products (center) | Featured image (right)
+  Dynamic: Hovering each subcollection updates products panel
+  Usage: {% render 'header-mega-menu' %}
+{% endcomment %}
+
+<style>
+
+  /* =====================
+     MEGA MENU WRAPPER
+  ===================== */
+  .mega-menu__content {
+    border-top: 1px solid rgba(255,255,255,0.1) !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3) !important;
+    margin-top: 0 !important;
+    top: 100% !important;
+  }
+
+  .mega-menu__layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 280px;
+    gap: 0;
+    min-height: 320px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px;
+  }
+
+  /* =====================
+     LEFT — SUBCOLLECTION LINKS
+  ===================== */
+  .mega-menu__links-col {
+    border-right: 1px solid rgba(255,255,255,0.15);
+    padding-right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .mega-menu__links-col .mega-menu__col-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 12px;
+    color: rgb(var(--color-foreground));
+  }
+
+  .mega-menu__link--level-2 {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 8px 10px !important;
+    border-radius: 6px !important;
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    cursor: pointer;
+    color: rgb(var(--color-foreground)) !important;
+    transition: background 0.2s ease, padding-left 0.2s ease !important;
+  }
+
+  .mega-menu__link--level-2:hover,
+  .mega-menu__link--level-2.is-active,
+  .mega-menu__link--level-2.mega-menu__link--active {
+    background: rgba(255,255,255,0.1) !important;
+    padding-left: 14px !important;
+  }
+
+  .mega-menu__link--level-2 .mega-menu__link-arrow {
+    opacity: 0.4;
+    font-size: 25px;
+  }
+
+  /* =====================
+     CENTER — PRODUCTS
+  ===================== */
+  .mega-menu__products-col {
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mega-menu__products-panel {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .mega-menu__products-panel.is-active {
+    display: flex;
+  }
+
+  .mega-menu__products-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .mega-menu__product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .mega-menu__product-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .mega-menu__product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .mega-menu__product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .mega-menu__product-card:hover .mega-menu__product-image img {
+    transform: scale(1.05);
+  }
+
+  .mega-menu__product-info {
+    padding: 0 4px;
+  }
+
+  .mega-menu__product-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    color: rgb(var(--color-foreground));
+  }
+
+  .mega-menu__product-price {
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.8;
+    color: rgb(var(--color-foreground));
+  }
+
+  .mega-menu__view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    background: rgba(245,196,0,0.9);
+    color: #000 !important;
+    margin-top: auto;
+    align-self: flex-start;
+    transition: background 0.2s ease;
+  }
+
+  .mega-menu__view-all:hover {
+    background: rgba(245,196,0,1);
+  }
+
+  /* =====================
+     RIGHT — FEATURED IMAGE
+  ===================== */
+  .mega-menu__featured-col {
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mega-menu__featured-image-wrap {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    min-height: 220px;
+  }
+
+  .mega-menu__featured-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .mega-menu__featured-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    background: rgba(0,0,0,0.35);
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  /* =====================
+     TRANSPARENT HEADER — Homepage over banner
+  ===================== */
+  .header-wrapper--transparent .mega-menu__content {
+    background: rgba(0,0,0,0.6) !important;
+    backdrop-filter: blur(12px) !important;
+  }
+
+  .header-wrapper--transparent .mega-menu__links-col .mega-menu__col-title,
+  .header-wrapper--transparent .mega-menu__link--level-2,
+  .header-wrapper--transparent .mega-menu__product-title,
+  .header-wrapper--transparent .mega-menu__product-price {
+    color: #ffffff !important;
+  }
+
+  .header-wrapper--transparent .mega-menu__link--level-2 {
+    text-shadow: 0 1px 4px rgba(0,0,0,0.5) !important;
+  }
+
+  .header-wrapper--transparent .mega-menu__link--level-2:hover {
+    background: rgba(255,255,255,0.15) !important;
+  }
+
+  /* =====================
+     SOLID HEADER — After scroll or inner pages
+  ===================== */
+  .shopify-section-header-sticky .mega-menu__content,
+  .header-wrapper:not(.header-wrapper--transparent) .mega-menu__content {
+    background: rgb(var(--color-background)) !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+  }
+
+  .shopify-section-header-sticky .mega-menu__link--level-2,
+  .shopify-section-header-sticky .mega-menu__product-title,
+  .shopify-section-header-sticky .mega-menu__product-price,
+  .header-wrapper:not(.header-wrapper--transparent) .mega-menu__link--level-2,
+  .header-wrapper:not(.header-wrapper--transparent) .mega-menu__product-title,
+  .header-wrapper:not(.header-wrapper--transparent) .mega-menu__product-price {
+    color: rgb(var(--color-foreground)) !important;
+    text-shadow: none !important;
+  }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 989px) {
+    .mega-menu__layout {
+      grid-template-columns: 1fr;
+      padding: 16px;
+      gap: 20px;
+      min-height: unset;
+    }
+
+    .mega-menu__links-col {
+      border-right: none;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-right: 0;
+      padding-bottom: 16px;
+    }
+
+    .mega-menu__products-col { padding: 0; }
+
+    .mega-menu__featured-col {
+      border-left: none;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding-left: 0;
+      padding-top: 16px;
+    }
+
+    .mega-menu__featured-image-wrap { min-height: 160px; }
+
+    .mega-menu__products-panel:first-child { display: flex !important; }
+  }
+
+ 
+</style>
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline" role="list">
+    {%- for link in section.settings.menu.links -%}
+      <li>
+        {%- if link.links != blank -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
+              <summary
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item link focus-inset"
+              >
+                <span {%- if link.child_active %} class="header__active-menu-item"{% endif %}>
+                  {{- link.title | escape -}}
+                </span>
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </summary>
+
+              <div
+                id="MegaMenu-Content-{{ forloop.index }}"
+                class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
+                tabindex="-1"
+              >
+                <div class="mega-menu__layout">
+
+                  {%- comment -%} LEFT — Subcollection Links {%- endcomment -%}
+                  <div class="mega-menu__links-col">
+                    <p class="mega-menu__col-title">{{ link.title | escape }}</p>
+                    {%- for childlink in link.links -%}
+                      {%- assign collection_handle = childlink.url | split: '/collections/' | last -%}
+                      <a
+                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                        href="{{ childlink.url }}"
+                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}{% if forloop.first %} is-active{% endif %}"
+                        {% if childlink.current %}aria-current="page"{% endif %}
+                        {% unless request.design_mode %}
+                        data-collection-handle="{{ collection_handle }}"
+                        data-menu-index="{{ forloop.parentloop.index }}"
+                        {% endunless %}
+                      >
+                        {{ childlink.title | escape }}
+                        <span class="mega-menu__link-arrow">›</span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+
+                  {%- comment -%} CENTER — Products per collection (pre-rendered, toggled by JS) {%- endcomment -%}
+                  <div class="mega-menu__products-col">
+                    {%- for childlink in link.links -%}
+                      {%- assign collection_handle = childlink.url | split: '/collections/' | last -%}
+                      {%- assign child_collection = collections[collection_handle] -%}
+                      <div
+                        class="mega-menu__products-panel{% if forloop.first %} is-active{% endif %}"
+                        data-panel-handle="{{ collection_handle }}"
+                        data-panel-menu="{{ forloop.parentloop.index }}"
+                      >
+                        <div class="mega-menu__products-grid">
+                          {%- for product in child_collection.products limit: 2 -%}
+                            <a href="{{ product.url }}" class="mega-menu__product-card">
+                              <div class="mega-menu__product-image">
+                                {%- if product.featured_image != blank -%}
+                                  {{
+                                    product.featured_image
+                                    | image_url: width: 300
+                                    | image_tag:
+                                      loading: 'lazy',
+                                      alt: product.title,
+                                      width: 300,
+                                      height: 300
+                                  }}
+                                {%- endif -%}
+                              </div>
+                              <div class="mega-menu__product-info">
+                                <p class="mega-menu__product-title">{{ product.title | truncate: 40 }}</p>
+                                <p class="mega-menu__product-price">{{ product.price | money }}</p>
+                              </div>
+                            </a>
+                          {%- endfor -%}
+                        </div>
+                        <a href="{{ childlink.url }}" class="mega-menu__view-all">Shop All →</a>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+
+                  {%- comment -%} RIGHT — Collection Featured Image {%- endcomment -%}
+                  {%- assign featured_handle = link.url | split: '/collections/' | last -%}
+                  {%- assign featured_collection = collections[featured_handle] -%}
+                  <div class="mega-menu__featured-col">
+                    <div class="mega-menu__featured-image-wrap">
+                      {%- if featured_collection.image != blank -%}
+                        {{
+                          featured_collection.image
+                          | image_url: width: 600
+                          | image_tag:
+                            loading: 'lazy',
+                            alt: featured_collection.title,
+                            width: 600
+                        }}
+                        <span class="mega-menu__featured-label">{{ featured_collection.title }}</span>
+                      {%- else -%}
+                        {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                      {%- endif -%}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </details>
+          </header-menu>
+
+        {%- else -%}
+          <a
+            id="HeaderMenu-{{ link.handle }}"
+            href="{{ link.url }}"
+            class="header__menu-item list-menu__item link link--text focus-inset"
+            {% if link.current %}aria-current="page"{% endif %}
+          >
+            <span {%- if link.current %} class="header__active-menu-item"{% endif %}>
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Hover on subcollection link — update products panel
+  document.querySelectorAll('.mega-menu__link--level-2').forEach(function (link) {
+    link.addEventListener('mouseenter', function () {
+      const handle = this.dataset.collectionHandle;
+      const menuIndex = this.dataset.menuIndex;
+
+      // Update active link highlight
+      document.querySelectorAll(
+        `.mega-menu__link--level-2[data-menu-index="${menuIndex}"]`
+      ).forEach(l => l.classList.remove('is-active'));
+      this.classList.add('is-active');
+
+      // Hide all product panels in this menu
+      document.querySelectorAll(
+        `.mega-menu__products-panel[data-panel-menu="${menuIndex}"]`
+      ).forEach(p => p.classList.remove('is-active'));
+
+      // Show matching product panel
+      const panel = document.querySelector(
+        `.mega-menu__products-panel[data-panel-handle="${handle}"][data-panel-menu="${menuIndex}"]`
+      );
+      if (panel) panel.classList.add('is-active');
+    });
+  });
+
+  // Desktop — open mega menu on hover, prevent click toggle
+  if (window.innerWidth >= 990) {
+    document.querySelectorAll('.mega-menu').forEach(function (details) {
+      const summary = details.querySelector('summary');
+      details.addEventListener('mouseenter', () => details.setAttribute('open', true));
+      details.addEventListener('mouseleave', function () {
+        // Small delay so mouse can travel to menu without it closing
+        setTimeout(() => {
+          if (!details.matches(':hover')) {
+            details.removeAttribute('open');
+          }
+        }, 100);
+      });
+      summary.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      });
+    });
+  }
+
+});
+</script>

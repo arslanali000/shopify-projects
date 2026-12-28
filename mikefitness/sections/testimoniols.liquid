@@ -1,0 +1,630 @@
+<style>
+
+  /* =====================
+     SECTION BASE
+  ===================== */
+  .tmn-section-{{ section.id }} {
+    background: {{ section.settings.bg_color }};
+    padding: {{ section.settings.padding_top }}px 0 {{ section.settings.padding_bottom }}px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle texture */
+  .tmn-section-{{ section.id }}::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.016) 40px,
+      rgba(255,255,255,0.016) 41px
+    );
+    pointer-events: none;
+  }
+
+  /* =====================
+     HEADER
+  ===================== */
+  .tmn-header-{{ section.id }} {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 40px;
+    margin-bottom: 36px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tmn-header-left-{{ section.id }} {}
+
+  .tmn-eyebrow-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: {{ section.settings.accent_color }};
+    margin-bottom: 12px;
+  }
+
+  .tmn-eyebrow-{{ section.id }}::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: {{ section.settings.accent_color }};
+  }
+
+  .tmn-heading-{{ section.id }} {
+    font-size: clamp(24px, 3.5vw, {{ section.settings.heading_size }}px);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: {{ section.settings.heading_color }};
+    margin: 0;
+    line-height: 1.05;
+  }
+
+  .tmn-heading-{{ section.id }} em {
+    font-style: normal;
+    color: {{ section.settings.accent_color }};
+  }
+
+  /* Google aggregate score */
+  .tmn-aggregate-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .tmn-aggregate-score-{{ section.id }} {
+    font-size: 48px;
+    font-weight: 900;
+    color: {{ section.settings.heading_color }};
+    line-height: 1;
+  }
+
+  .tmn-aggregate-right-{{ section.id }} {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tmn-aggregate-stars-{{ section.id }} {
+    display: flex;
+    gap: 3px;
+  }
+
+  .tmn-aggregate-stars-{{ section.id }} svg {
+    width: 18px;
+    height: 18px;
+    fill: #f59e0b;
+  }
+
+  .tmn-aggregate-count-{{ section.id }} {
+    font-size: 12px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.5;
+    letter-spacing: 0.04em;
+  }
+
+  .tmn-aggregate-source-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: {{ section.settings.text_color }};
+    opacity: 0.35;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+  }
+
+  /* =====================
+     SCROLL TRACK
+  ===================== */
+  .tmn-track-wrap-{{ section.id }} {
+    position: relative;
+    padding: 0 40px;
+    z-index: 1;
+  }
+
+  .tmn-track-{{ section.id }} {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+    align-items: stretch;
+  }
+
+  .tmn-track-{{ section.id }}::-webkit-scrollbar { display: none; }
+
+  /* =====================
+     REVIEW CARD
+  ===================== */
+  .tmn-card-{{ section.id }} {
+    flex: 0 0 {{ section.settings.card_width }}px;
+    background: {{ section.settings.card_bg }};
+    border-radius: 6px;
+    padding: 28px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .tmn-card-{{ section.id }}:hover {
+    border-color: {{ section.settings.accent_color }}44;
+    transform: translateY(-3px);
+  }
+
+  /* Quote mark */
+  .tmn-card-{{ section.id }}::before {
+    content: '\201C';
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    font-size: 72px;
+    line-height: 1;
+    color: {{ section.settings.accent_color }};
+    opacity: 0.12;
+    font-family: Georgia, serif;
+    pointer-events: none;
+  }
+
+  /* Stars row */
+  .tmn-card-stars-{{ section.id }} {
+    display: flex;
+    gap: 3px;
+  }
+
+  .tmn-card-stars-{{ section.id }} svg {
+    width: 15px;
+    height: 15px;
+    fill: #f59e0b;
+  }
+
+  /* Review text */
+  .tmn-card-text-{{ section.id }} {
+    font-size: 14px;
+    color: {{ section.settings.text_color }};
+    line-height: 1.75;
+    opacity: 0.82;
+    margin: 0;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: {{ section.settings.text_clamp }};
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Reviewer info */
+  .tmn-card-reviewer-{{ section.id }} {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .tmn-avatar-{{ section.id }} {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: {{ section.settings.accent_color }}22;
+    border: 1px solid {{ section.settings.accent_color }}33;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: {{ section.settings.accent_color }};
+    flex-shrink: 0;
+    text-transform: uppercase;
+  }
+
+  .tmn-reviewer-name-{{ section.id }} {
+    font-size: 13px;
+    font-weight: 700;
+    color: {{ section.settings.heading_color }};
+    margin: 0 0 2px 0;
+  }
+
+  .tmn-reviewer-meta-{{ section.id }} {
+    font-size: 11px;
+    color: {{ section.settings.text_color }};
+    opacity: 0.4;
+    margin: 0;
+    letter-spacing: 0.04em;
+  }
+
+  /* Verified badge */
+  .tmn-verified-{{ section.id }} {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+    opacity: 0.3;
+    flex-shrink: 0;
+  }
+
+  .tmn-verified-{{ section.id }} svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     ARROW BUTTONS
+  ===================== */
+  .tmn-arrow-{{ section.id }} {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: {{ section.settings.card_bg }};
+    border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+    z-index: 10;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  }
+
+  .tmn-arrow-{{ section.id }}:hover {
+    background: {{ section.settings.accent_color }};
+    border-color: {{ section.settings.accent_color }};
+    transform: translateY(-50%) scale(1.08);
+  }
+
+  .tmn-arrow-prev-{{ section.id }} { left: 0; }
+  .tmn-arrow-next-{{ section.id }} { right: 0; }
+
+  .tmn-arrow-{{ section.id }} svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: {{ section.settings.heading_color }};
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tmn-arrow-{{ section.id }}:hover svg { stroke: #000; }
+  .tmn-arrow-{{ section.id }}.hidden { display: none; }
+
+  /* =====================
+     VIEW ALL LINK
+  ===================== */
+  .tmn-footer-{{ section.id }} {
+    text-align: center;
+    margin-top: 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tmn-view-all-{{ section.id }} {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: {{ section.settings.text_color }};
+    text-decoration: none;
+    opacity: 0.45;
+    transition: opacity 0.2s;
+  }
+
+  .tmn-view-all-{{ section.id }}:hover { opacity: 1; color: {{ section.settings.accent_color }}; }
+
+  .tmn-view-all-{{ section.id }} svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* =====================
+     MOBILE
+  ===================== */
+  @media screen and (max-width: 749px) {
+    .tmn-header-{{ section.id }},
+    .tmn-track-wrap-{{ section.id }} { padding: 0 16px; }
+
+    .tmn-header-{{ section.id }} {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .tmn-card-{{ section.id }} {
+      flex: 0 0 {{ section.settings.card_width | times: 0.82 | round }}px;
+      padding: 22px 20px 18px;
+    }
+
+    .tmn-aggregate-score-{{ section.id }} { font-size: 36px; }
+    .tmn-arrow-{{ section.id }} { display: none; }
+  }
+
+</style>
+
+{%- comment -%} STAR SVG helper {%- endcomment -%}
+{%- capture star_svg -%}<svg viewBox="0 0 20 20"><path d="M10 1l2.4 7.4H20l-6.2 4.5 2.4 7.4L10 16l-6.2 4.3 2.4-7.4L0 8.4h7.6z"/></svg>{%- endcapture -%}
+
+<section class="tmn-section-{{ section.id }}">
+
+  {%- comment -%} HEADER {%- endcomment -%}
+  <div class="tmn-header-{{ section.id }}">
+    <div class="tmn-header-left-{{ section.id }}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="tmn-eyebrow-{{ section.id }}">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="tmn-heading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_aggregate and section.settings.aggregate_score != blank -%}
+      <div class="tmn-aggregate-{{ section.id }}">
+        <span class="tmn-aggregate-score-{{ section.id }}">{{ section.settings.aggregate_score }}</span>
+        <div class="tmn-aggregate-right-{{ section.id }}">
+          <div class="tmn-aggregate-stars-{{ section.id }}">
+            {{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}{{ star_svg }}
+          </div>
+          {%- if section.settings.aggregate_count != blank -%}
+            <span class="tmn-aggregate-count-{{ section.id }}">{{ section.settings.aggregate_count }} Google reviews</span>
+          {%- endif -%}
+          <span class="tmn-aggregate-source-{{ section.id }}">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Maps
+          </span>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} SCROLL TRACK {%- endcomment -%}
+  <div class="tmn-track-wrap-{{ section.id }}">
+
+    <button class="tmn-arrow-{{ section.id }} tmn-arrow-prev-{{ section.id }} hidden" id="tmn-prev-{{ section.id }}" aria-label="Previous">
+      <svg viewBox="0 0 18 18"><path d="M11 3L5 9l6 6"/></svg>
+    </button>
+
+    <div class="tmn-track-{{ section.id }}" id="tmn-track-{{ section.id }}">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'review' -%}
+          {%- assign initials = block.settings.name | split: ' ' -%}
+          {%- assign first_initial = initials[0] | slice: 0 -%}
+          {%- assign last_initial = initials[1] | slice: 0 | default: '' -%}
+
+          <div class="tmn-card-{{ section.id }}" {{ block.shopify_attributes }}>
+
+            <div class="tmn-card-stars-{{ section.id }}">
+              {%- assign star_count = block.settings.rating | plus: 0 -%}
+              {%- for i in (1..star_count) -%}{{ star_svg }}{%- endfor -%}
+            </div>
+
+            <p class="tmn-card-text-{{ section.id }}">{{ block.settings.review_text }}</p>
+
+            <div class="tmn-card-reviewer-{{ section.id }}">
+              <div class="tmn-avatar-{{ section.id }}">{{ first_initial }}{{ last_initial }}</div>
+              <div>
+                <p class="tmn-reviewer-name-{{ section.id }}">{{ block.settings.name }}</p>
+                <p class="tmn-reviewer-meta-{{ section.id }}">
+                  {%- if block.settings.product_bought != blank -%}{{ block.settings.product_bought }} &middot; {%- endif -%}
+                  {{ block.settings.date }}
+                </p>
+              </div>
+              {%- if block.settings.verified -%}
+                <span class="tmn-verified-{{ section.id }}">
+                  <svg viewBox="0 0 24 24"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  Verified
+                </span>
+              {%- endif -%}
+            </div>
+
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <button class="tmn-arrow-{{ section.id }} tmn-arrow-next-{{ section.id }}" id="tmn-next-{{ section.id }}" aria-label="Next">
+      <svg viewBox="0 0 18 18"><path d="M7 3l6 6-6 6"/></svg>
+    </button>
+
+  </div>
+
+  {%- if section.settings.view_all_label != blank and section.settings.view_all_url != blank -%}
+    <div class="tmn-footer-{{ section.id }}">
+      <a href="{{ section.settings.view_all_url }}" class="tmn-view-all-{{ section.id }}">
+        {{ section.settings.view_all_label }}
+        <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  {%- endif -%}
+
+</section>
+
+<script>
+(function() {
+  const track   = document.getElementById('tmn-track-{{ section.id }}');
+  const btnPrev = document.getElementById('tmn-prev-{{ section.id }}');
+  const btnNext = document.getElementById('tmn-next-{{ section.id }}');
+  if (!track) return;
+
+  function getScrollAmount() {
+    const card = track.querySelector('.tmn-card-{{ section.id }}');
+    return card ? (card.offsetWidth + 16) * 2 : 700;
+  }
+
+  function updateArrows() {
+    btnPrev.classList.toggle('hidden', track.scrollLeft <= 4);
+    btnNext.classList.toggle('hidden', track.scrollLeft + track.offsetWidth >= track.scrollWidth - 4);
+  }
+
+  btnNext.addEventListener('click', () => track.scrollBy({ left: getScrollAmount(), behavior: 'smooth' }));
+  btnPrev.addEventListener('click', () => track.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' }));
+  track.addEventListener('scroll', updateArrows);
+  window.addEventListener('resize', updateArrows);
+  updateArrows();
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "div",
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Star rating",
+          "options": [
+            { "value": "5", "label": "★★★★★ 5 stars" },
+            { "value": "4", "label": "★★★★☆ 4 stars" },
+            { "value": "3", "label": "★★★☆☆ 3 stars" }
+          ],
+          "default": "5"
+        },
+        { "type": "textarea", "id": "review_text", "label": "Review text", "default": "Outstanding experience from start to finish. The team helped me pick the right equipment for my home gym, delivered it, and set everything up perfectly. Couldn't be happier!" },
+        { "type": "text", "id": "name", "label": "Reviewer name", "default": "John D.", "info": "Initials are auto-generated from the name for the avatar" },
+        { "type": "text", "id": "product_bought", "label": "Product purchased (optional)", "default": "Multi-Gym Station HGS" },
+        { "type": "text", "id": "date", "label": "Date or time ago", "default": "2 weeks ago" },
+        { "type": "checkbox", "id": "verified", "label": "Show verified badge", "default": true }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Heading" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "Real Customers. Real Results." },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "What Our <em>Customers</em> Say" },
+    { "type": "range", "id": "heading_size", "min": 20, "max": 60, "step": 2, "unit": "px", "label": "Heading size", "default": 38 },
+    { "type": "header", "content": "Google Score" },
+    { "type": "checkbox", "id": "show_aggregate", "label": "Show overall Google score", "default": true },
+    { "type": "text", "id": "aggregate_score", "label": "Overall score", "default": "4.9", "info": "Your Google Maps rating e.g. 4.9" },
+    { "type": "text", "id": "aggregate_count", "label": "Total review count", "default": "120+", "info": "Shown as '120+ Google reviews'" },
+    { "type": "header", "content": "View All Link" },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "Read All Reviews on Google" },
+    { "type": "url", "id": "view_all_url", "label": "Link URL", "info": "Link to your Google Maps listing or a reviews page" },
+    { "type": "header", "content": "Cards" },
+    { "type": "range", "id": "card_width", "min": 260, "max": 520, "step": 10, "unit": "px", "label": "Card width", "default": 360 },
+    {
+      "type": "select",
+      "id": "text_clamp",
+      "label": "Max lines of review text",
+      "options": [
+        { "value": "4", "label": "4 lines" },
+        { "value": "5", "label": "5 lines" },
+        { "value": "6", "label": "6 lines" },
+        { "value": "99", "label": "Show full review" }
+      ],
+      "default": "5"
+    },
+    { "type": "header", "content": "Colors" },
+    { "type": "color", "id": "bg_color", "label": "Section background", "default": "#0d0d0d" },
+    { "type": "color", "id": "card_bg", "label": "Card background", "default": "#161616" },
+    { "type": "color", "id": "heading_color", "label": "Heading & name color", "default": "#ffffff" },
+    { "type": "color", "id": "text_color", "label": "Review text color", "default": "#cccccc" },
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#F5C400" },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding top", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 4, "unit": "px", "label": "Padding bottom", "default": 72 }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": "5",
+            "review_text": "Outstanding experience from start to finish. The team helped me choose the right equipment for my home gym, delivered everything, and set it all up perfectly. The staff really knows their stuff — not pushy at all, just genuinely helpful.",
+            "name": "James R.",
+            "product_bought": "Multi-Gym Station HGS",
+            "date": "2 weeks ago",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": "5",
+            "review_text": "I came in not knowing much about smith machines and left with exactly what I needed. They let me test multiple machines in the showroom before deciding. Delivery was on time and the setup was flawless.",
+            "name": "Sarah M.",
+            "product_bought": "Dual Action Smith Machine SM01",
+            "date": "1 month ago",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": "5",
+            "review_text": "Used my HSA card with no issues at all. They handled everything and even helped me figure out which items qualify. Great selection, honest advice, and the white glove delivery was worth every penny.",
+            "name": "David K.",
+            "product_bought": "Hip Thrust Machine HRTQ",
+            "date": "3 weeks ago",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": "5",
+            "review_text": "Called about a special order for our commercial gym and they sourced everything within two weeks. Pricing was very competitive and the whole process was smooth. Will definitely use Mike's again for our next expansion.",
+            "name": "Tony B.",
+            "product_bought": "Commercial Special Order",
+            "date": "2 months ago",
+            "verified": true
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": "5",
+            "review_text": "Best fitness equipment store in the area, hands down. They actually carry the brands you want — not the cheap stuff you find at big box stores. The showroom is impressive and the staff treated us like family.",
+            "name": "Lisa W.",
+            "product_bought": "Body Solid Cable Machine",
+            "date": "5 weeks ago",
+            "verified": true
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
