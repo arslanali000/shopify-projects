@@ -1,0 +1,202 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+      {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {{ content_for_header }}
+
+    <style>
+      :root {
+        --color-background: #ffffff;
+        --color-text: #171717;
+        --color-accent: #ff5a1f;
+        --page-width: 1200px;
+        --header-height: 72px;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--color-background);
+        color: var(--color-text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.5;
+      }
+      a { color: inherit; }
+      img, picture, svg { display: block; max-width: 100%; }
+      button, input, select, textarea { font: inherit; }
+
+      .skip-to-content-link {
+        position: absolute;
+        left: 1rem;
+        top: -100px;
+        z-index: 100;
+        padding: 0.75rem 1rem;
+        background: #fff;
+        color: #111;
+      }
+      .skip-to-content-link:focus { top: 1rem; }
+
+      .page-width {
+        width: min(calc(100% - 40px), var(--page-width));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        height: var(--header-height);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        background: rgba(255, 255, 255, 0.96);
+      }
+      .site-header__inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .site-logo {
+        font-size: 1.25rem;
+        font-weight: 800;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .site-logo img { max-height: 48px; }
+
+      .main-navigation ul {
+        display: flex;
+        gap: 1.5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .main-navigation a {
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .main-navigation a:hover { color: var(--color-accent); }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+      .header-actions a { text-decoration: none; }
+
+      #MainContent { min-height: 60vh; }
+
+      .site-footer {
+        margin-top: 4rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+        background: #111;
+        color: #fff;
+      }
+      .site-footer__inner {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        padding-block: 2.5rem;
+      }
+      .site-footer a { color: #fff; }
+
+      @media (max-width: 700px) {
+        .page-width { width: min(calc(100% - 24px), var(--page-width)); }
+        .main-navigation { display: none; }
+        .site-footer__inner { grid-template-columns: 1fr; }
+      }
+    </style>
+
+    {%- render 'meta-tags' -%}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-to-content-link" href="#MainContent">Skip to content</a>
+
+    <header class="site-header" role="banner">
+      <div class="page-width site-header__inner">
+        <a class="site-logo" href="{{ routes.root_url }}" aria-label="{{ shop.name }} home">
+          {%- if settings.logo != blank -%}
+            {{ settings.logo | image_url: width: 300 | image_tag: loading: 'eager', alt: shop.name }}
+          {%- else -%}
+            {{ shop.name }}
+          {%- endif -%}
+        </a>
+
+        {%- if linklists.main-menu.links.size > 0 -%}
+          <nav class="main-navigation" aria-label="Main navigation">
+            <ul>
+              {%- for link in linklists.main-menu.links -%}
+                <li>
+                  <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        {%- endif -%}
+
+        <div class="header-actions">
+          {%- if shop.customer_accounts_enabled -%}
+            {%- if customer -%}
+              <a href="{{ routes.account_url }}">Account</a>
+            {%- else -%}
+              <a href="{{ routes.account_login_url }}">Log in</a>
+            {%- endif -%}
+          {%- endif -%}
+          <a href="{{ routes.cart_url }}">Cart{% if cart.item_count > 0 %} ({{ cart.item_count }}){% endif %}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="MainContent" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="page-width site-footer__inner">
+        <div>
+          <strong>{{ shop.name }}</strong>
+          <div>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</div>
+        </div>
+        {%- if linklists.footer.links.size > 0 -%}
+          <nav aria-label="Footer navigation">
+            {%- for link in linklists.footer.links -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+              {%- unless forloop.last %} &nbsp;&middot;&nbsp; {% endunless -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+      </div>
+    </footer>
+
+    {%- if settings.show_cart_notification -%}
+      <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+      </script>
+    {%- endif -%}
+  </body>
+</html>
