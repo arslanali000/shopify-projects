@@ -30,7 +30,7 @@
         --color-text: #171717;
         --color-accent: #ff5a1f;
         --page-width: 1200px;
-        --header-height: 72px;
+        --header-height: 80px;
       }
 
       *, *::before, *::after { box-sizing: border-box; }
@@ -84,7 +84,10 @@
         text-transform: uppercase;
         letter-spacing: 0.04em;
       }
-      .site-logo img { max-height: 48px; }
+      .site-logo img { 
+  height: auto;
+  max-height: 76px;
+  object-fit: contain; }
 
       .main-navigation ul {
         display: flex;
