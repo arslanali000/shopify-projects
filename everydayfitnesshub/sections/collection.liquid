@@ -1,0 +1,244 @@
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .section-{{ section.id }}-padding .category-grid__wrapper {
+      grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr));
+    }
+  }
+{%- endstyle -%}
+{%- liquid
+  assign columns_mobile_int = section.settings.columns_mobile | plus: 0
+  assign show_mobile_slider = false
+  if section.settings.swipe_on_mobile and section.blocks.size > columns_mobile_int
+    assign show_mobile_slider = true
+  endif
+-%}
+
+<div class=" color-{{ section.settings.color_scheme }} section section-collection-list section-{{ section.id }}-padding {{ section.settings.color_scheme }}">
+  <div class="page-width 
+   {% if section.settings.title == blank %} no-title{% endif %}">
+<h2 class="collection-list__heading collection-list__heading--{{ section.settings.heading-size }}">{{ section.settings.title }}</h2>
+  
+
+
+
+<div class="category-grid__wrapper {% if show_mobile_slider %}
+    category-grid--mobile-slider category-grid--mobile-slider-{{ section.settings.columns_mobile }}
+  {% endif %} ">
+
+  {%- for block in section.blocks -%}
+    <div class="category-grid__item">
+      <a href="{{ block.settings.collection.url }}" class="category-grid__link">
+        {% if block.settings.collection.image %}
+          <img  src="{{ block.settings.collection.image | image_url: width: 480 }}" alt="{{ block.settings.collection.title }}" class="category-grid__image image_ratio--{{ section.settings.image_ratio }}" />
+        {% endif %}
+        <h3 class="category-grid__title ">{{ block.settings.collection.title }}</h3>
+      </a>
+    </div>
+  {% endfor %}
+  </div>
+  
+  {% if section.settings.show_view_all %}
+    <div class="collection-list__view-all">
+      <a href="{{ routes.collections_url }}" class="btn btn--{{ section.settings.view_all_design }}">{{ section.settings.view_all_text }}</a>
+    </div>
+  {% endif %}
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Collection List",
+    "tag": "section",
+    "class": "section section-collection-list",
+   
+    "settings": [
+      {
+        "type": "inline_richtext",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+      "type": "select",
+      "id": "heading-size",
+      "label": "Heading size",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        },
+        {
+          "value": "h3",
+          "label": "H3"
+        },
+        {
+          "value": "h4",
+          "label": "H4"
+        },
+        {
+          "value": "h5",
+          "label": "H5"
+        },
+        {
+          "value": "h6",
+          "label": "H6"
+        }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "header",
+      "content": "Collection List"
+    },
+    {
+    "type": "select",
+    "id": "image_ratio",
+    "label": "Image ratio",
+    "options": [
+      {
+        "value": "adapt",
+        "label": "Adapt"
+      },
+      {
+        "value": "portrait",
+        "label": "portrait"
+      },
+      {
+        "value": "landscape",
+        "label": "landscape"
+      }
+    ],
+    "default": "adapt"
+  },{
+   "type": "range",
+   "id": "columns_desktop",
+   "min": 1,
+   "max": 6,
+   "step": 1,
+   "default":3,
+   "label": "Desktop column"
+  },
+  {
+    "type": "color_scheme",
+    "id": "color_scheme",
+    "label": "Color scheme",
+    "info": "Select a color scheme to match the section with the rest of your store.",
+    "default": "schema-1"
+  },
+  {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "default": false,
+      "label": "Show All",
+      "info": "Show all"   
+    },
+    {
+      "type": "text",
+      "id": "view_all_text",
+      "label": "View All Text",
+      "default": "View All"
+    },{
+      "type": "select",
+      "id": "view_all_design",
+      "label": "View All Design",
+      "options": [
+        {
+        "value": "solid",
+        "label": "Solid"
+        },
+        {
+          "value": "outline",
+          "label": "Outline"
+        }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "header",
+      "content": "Mobile Content"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "option 1"
+        },
+        {
+          "value": "2",
+          "label": "option 2"
+        }
+      ],
+      "default": "1",
+      "label": " Mobile column"
+    },
+    {
+      "type": "checkbox",
+      "id": "swipe_on_mobile",
+      "default": false,
+      "label": "Swipe on mobile",
+      "info": "Enable swipe on mobile to scroll through the collections."
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 36
+    }
+  
+    ],
+    "blocks": [
+      {
+        "type": "featured_collection",
+        "name": "Featured collection",
+        "settings": [
+          {
+            "type": "collection",
+            "id": "collection",
+            "label": "Collection"
+          }
+        ]
+      }
+    ],
+  "presets": [
+    {
+      "name": "Collection List",
+      "category": "Collection"
+      
+    }
+  ]
+  }
+  
+{% endschema %}

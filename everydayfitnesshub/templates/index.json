@@ -11,10 +11,68 @@
   "sections": {
     "main": {
       "type": "main",
-      "settings": {}
+      "settings": {
+        "image": "shopify://shop_images/arm-exercise.jpg",
+        "eyebrow": "Everyday fitness",
+        "heading": "Find your strength",
+        "text": "<p>Build healthy habits and feel your best every day.</p>",
+        "button_label": "Shop now",
+        "button_link": "",
+        "alignment": "left",
+        "height": 600,
+        "overlay_opacity": 30,
+        "background": "#26332c",
+        "text_color": "#ffffff",
+        "button_color": "#ffffff",
+        "button_text_color": "#26332c"
+      }
+    },
+    "collection_rTkD8r": {
+      "type": "collection",
+      "blocks": {
+        "featured_collection_e6CCff": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "workout-gloves"
+          }
+        },
+        "featured_collection_NE3DbM": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "resistance-band"
+          }
+        },
+        "featured_collection_8B3CEF": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "dumbbells-for-strength-training"
+          }
+        }
+      },
+      "block_order": [
+        "featured_collection_e6CCff",
+        "featured_collection_NE3DbM",
+        "featured_collection_8B3CEF"
+      ],
+      "name": "Collection List",
+      "settings": {
+        "title": "Shop By Category",
+        "heading-size": "h2",
+        "image_ratio": "landscape",
+        "columns_desktop": 3,
+        "color_scheme": "schema-1",
+        "show_view_all": true,
+        "view_all_text": "View All",
+        "view_all_design": "solid",
+        "columns_mobile": "1",
+        "swipe_on_mobile": true,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "collection_rTkD8r"
   ]
 }

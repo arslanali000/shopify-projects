@@ -24,7 +24,28 @@
 
     {{ content_for_header }}
     {{ 'base.css' | asset_url | stylesheet_tag }}
-  
+
+    <style>
+      :root {
+        --color-background: {{ settings.color_background }};
+        --color-accent: {{ settings.color_accent }};
+        --color-text: {{ settings.color_text }};
+      }
+
+      {% for scheme in settings.color_schemes %}
+        .color-{{ scheme.id }} {
+          --color-background: {{ scheme.settings.background }};
+          --color-text: {{ scheme.settings.text }};
+          --color-accent: {{ scheme.settings.button }};
+          --color-button-label: {{ scheme.settings.button_label }};
+          background-color: {{ scheme.settings.background }};
+          {% if scheme.settings.background_gradient != blank %}
+            background-image: {{ scheme.settings.background_gradient }};
+          {% endif %}
+          color: {{ scheme.settings.text }};
+        }
+      {% endfor %}
+    </style>
 
     {%- if settings.custom_css != blank -%}
       <style>
