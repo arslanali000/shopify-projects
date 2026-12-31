@@ -69,10 +69,43 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "featured_product_WiDg6C": {
+      "type": "featured-product",
+      "blocks": {
+        "featured_product_pBy9wV": {
+          "type": "featured_product",
+          "settings": {
+            "product": "premium-resistance-bands"
+          }
+        },
+        "featured_product_R3XW7a": {
+          "type": "featured_product",
+          "settings": {
+            "product": "adjustable-dumbbells-set-for-home-gym-strength-training"
+          }
+        },
+        "featured_product_faKUpD": {
+          "type": "featured_product",
+          "settings": {
+            "product": "fabric-resistance-bands"
+          }
+        }
+      },
+      "block_order": [
+        "featured_product_pBy9wV",
+        "featured_product_R3XW7a",
+        "featured_product_faKUpD"
+      ],
+      "name": "Featured Product",
+      "settings": {
+        "section_title": "Top Products"
+      }
     }
   },
   "order": [
     "main",
-    "collection_rTkD8r"
+    "collection_rTkD8r",
+    "featured_product_WiDg6C"
   ]
 }
