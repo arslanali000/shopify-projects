@@ -1,0 +1,359 @@
+<style>
+  #CollectionPage-{{ section.id }} {
+    --collection-columns-desktop: {{ section.settings.columns_desktop }};
+    --collection-columns-tablet: {{ section.settings.columns_tablet }};
+    --collection-columns-mobile: {{ section.settings.columns_mobile }};
+    --collection-padding-top: {{ section.settings.padding_top }}px;
+    --collection-padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page {
+    width: min(calc(100% - 40px), var(--page-width, 1200px));
+    margin-inline: auto;
+    padding-block: var(--collection-padding-top) var(--collection-padding-bottom);
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page__header {
+    max-width: 760px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page__title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page__description {
+    color: var(--color-text, #222);
+    opacity: 0.78;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page__description > :first-child {
+    margin-top: 0;
+  }
+
+  #CollectionPage-{{ section.id }} .collection-page__description > :last-child {
+    margin-bottom: 0;
+  }
+
+  #CollectionPage-{{ section.id }} .product-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--collection-columns-desktop), minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 14px;
+    background: var(--color-background, #fff);
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 0, 0, 0.16);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+  }
+
+  #CollectionPage-{{ section.id }} .product-item a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item a:focus-visible,
+  #CollectionPage-{{ section.id }} .pagination a:focus-visible {
+    outline: 2px solid var(--color-accent, currentColor);
+    outline-offset: 4px;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media {
+    display: grid;
+    overflow: hidden;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.035);
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media--1-1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media--4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media--3-4 {
+    aspect-ratio: 3 / 4;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media--16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__media--9-16 {
+    aspect-ratio: 9 / 16;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.025), rgba(0, 0, 0, 0.08));
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__details {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  #CollectionPage-{{ section.id }} .product-item__price {
+    margin: auto 0 0;
+    color: var(--color-accent, var(--color-text, #222));
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  #CollectionPage-{{ section.id }} .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.5rem;
+  }
+
+  #CollectionPage-{{ section.id }} .pagination a,
+  #CollectionPage-{{ section.id }} .pagination span {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    text-decoration: none;
+  }
+
+  #CollectionPage-{{ section.id }} .pagination a:hover,
+  #CollectionPage-{{ section.id }} .pagination span[aria-current="page"] {
+    border-color: var(--color-accent, currentColor);
+    background: var(--color-accent, #222);
+    color: #fff;
+  }
+
+  @media screen and (max-width: 989px) {
+    #CollectionPage-{{ section.id }} .product-grid {
+      grid-template-columns: repeat(var(--collection-columns-tablet), minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    #CollectionPage-{{ section.id }} .collection-page {
+      width: min(calc(100% - 24px), var(--page-width, 1200px));
+    }
+
+    #CollectionPage-{{ section.id }} .collection-page__header {
+      margin-bottom: 1.75rem;
+    }
+
+    #CollectionPage-{{ section.id }} .product-grid {
+      grid-template-columns: repeat(var(--collection-columns-mobile), minmax(0, 1fr));
+      gap: 0.875rem;
+    }
+
+    #CollectionPage-{{ section.id }} .product-item__details {
+      padding: 0.75rem;
+    }
+
+    #CollectionPage-{{ section.id }} .product-item__title,
+    #CollectionPage-{{ section.id }} .product-item__price {
+      font-size: 0.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #CollectionPage-{{ section.id }} .product-item {
+      transition: none;
+    }
+
+    #CollectionPage-{{ section.id }} .product-item:hover {
+      transform: none;
+    }
+  }
+</style>
+
+<section id="CollectionPage-{{ section.id }}" class="collection-page-section">
+  <div class="collection-page">
+    <header class="collection-page__header">
+      <h1 class="collection-page__title">{{ collection.title | escape }}</h1>    
+    </header>
+
+    <div class="collection-products">
+      {% paginate collection.products by section.settings.products_per_page %}
+        <div class="product-grid">
+          {% for product in collection.products %}
+            <article class="product-item">
+              <a href="{{ product.url }}">
+                <div class="product-item__media product-item__media--{{ section.settings.image_ratio }}">
+                  {% if product.featured_image != blank %}
+                    {% assign product_image_alt = product.featured_image.alt | default: product.title %}
+                    {% assign product_image_class = 'product-item__image' %}
+                    {{ product.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', alt: product_image_alt, class: product_image_class }}
+                  {% else %}
+                    <div class="product-item__placeholder" aria-hidden="true"></div>
+                  {% endif %}
+                </div>
+                <div class="product-item__details">
+                  <h2 class="product-item__title">{{ product.title | escape }}</h2>
+                  <p class="product-item__price">{{ product.price | money }}</p>
+                </div>
+              </a>
+            </article>
+          {% endfor %}
+        </div>
+        
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" aria-label="Pagination">
+            {% if paginate.previous %}
+              <a href="{{ paginate.previous.url }}" aria-label="Previous page">Previous</a>
+            {% endif %}
+
+            {% for part in paginate.parts %}
+              {% if part.is_link %}
+                <a href="{{ part.url }}">{{ part.title }}</a>
+              {% else %}
+                <span{% if part.title == paginate.current_page %} aria-current="page"{% endif %}>{{ part.title }}</span>
+              {% endif %}
+            {% endfor %}
+
+            {% if paginate.next %}
+              <a href="{{ paginate.next.url }}" aria-label="Next page">Next</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  </div>
+  {% if collection.description != blank %}
+        <div class="collection-page__description">{{ collection.description }}</div>
+      {% endif %}
+</section>
+
+{% schema %}
+{
+  "name": "Collection page",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 4,
+      "max": 48,
+      "step": 4,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_tablet",
+      "label": "Columns on tablet",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image ratio",
+      "options": [
+        {
+          "value": "1-1",
+          "label": "1:1"
+        },
+        {
+          "value": "4-3",
+          "label": "4:3"
+        },
+        {
+          "value": "3-4",
+          "label": "3:4"
+        },
+        {
+          "value": "16-9",
+          "label": "16:9"
+        },
+        {
+          "value": "9-16",
+          "label": "9:16"
+        }
+      ],
+      "default": "1-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "px",
+      "default": 20
+    }
+  ]
+}
+{% endschema %}

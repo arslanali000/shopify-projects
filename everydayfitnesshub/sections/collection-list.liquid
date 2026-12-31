@@ -1,0 +1,164 @@
+{% style %}
+	#CollectionList-{{ section.id }} {
+		padding: 40px 20px;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__inner {
+		max-width: 1200px;
+		margin: 0 auto;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__heading {
+		margin: 0 0 28px;
+		text-align: center;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__grid {
+		display: grid;
+		grid-template-columns: repeat({{ section.settings.columns_desktop }}, minmax(0, 1fr));
+		gap: 24px;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__card {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__image-wrap {
+		aspect-ratio: 1 / 1;
+		overflow: hidden;
+		background: #f3f3f3;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.25s ease;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__card:hover .collection-list__image {
+		transform: scale(1.04);
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__placeholder {
+		width: 100%;
+		height: 100%;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__title {
+		margin: 12px 0 0;
+		text-align: center;
+	}
+
+	#CollectionList-{{ section.id }} .collection-list__pagination {
+		display: flex;
+		justify-content: center;
+		gap: 16px;
+		margin-top: 32px;
+	}
+
+	@media screen and (max-width: 749px) {
+		#CollectionList-{{ section.id }} .collection-list__grid {
+			grid-template-columns: repeat({{ section.settings.columns_mobile }}, minmax(0, 1fr));
+			gap: 16px;
+		}
+	}
+{% endstyle %}
+
+<section id="CollectionList-{{ section.id }}" class="collection-list">
+	<div class="collection-list__inner">
+		{% if section.settings.title != blank %}
+			<h1 class="collection-list__heading">{{ section.settings.title | escape }}</h1>
+		{% endif %}
+
+		{% paginate collections by section.settings.collections_per_page %}
+			{% if collections.size > 0 %}
+				<div class="collection-list__grid">
+					{% for collection in collections %}
+						<a class="collection-list__card" href="{{ collection.url }}">
+							<div class="collection-list__image-wrap">
+								{% if collection.featured_image %}
+									{{ collection.featured_image | image_url: width: 800 | image_tag: class: 'collection-list__image', loading: 'lazy', alt: collection.title }}
+								{% else %}
+									{{ 'collection-1' | placeholder_svg_tag: 'collection-list__placeholder' }}
+								{% endif %}
+							</div>
+							<h2 class="collection-list__title">{{ collection.title | escape }}</h2>
+						</a>
+					{% endfor %}
+				</div>
+
+				{% if paginate.pages > 1 %}
+					<nav class="collection-list__pagination" aria-label="Collection pages">
+						{% if paginate.previous %}
+							<a href="{{ paginate.previous.url }}">Previous</a>
+						{% endif %}
+						<span>{{ paginate.current_page }} / {{ paginate.pages }}</span>
+						{% if paginate.next %}
+							<a href="{{ paginate.next.url }}">Next</a>
+						{% endif %}
+					</nav>
+				{% endif %}
+			{% else %}
+				<p>{{ section.settings.empty_message | escape }}</p>
+			{% endif %}
+		{% endpaginate %}
+	</div>
+</section>
+
+{% schema %}
+{
+	"name": "Collection list",
+	"tag": "section",
+	"class": "section",
+	"settings": [
+		{
+			"type": "text",
+			"id": "title",
+			"label": "Heading",
+			"default": "All collections"
+		},
+		{
+			"type": "range",
+			"id": "columns_desktop",
+			"label": "Columns on desktop",
+			"min": 2,
+			"max": 5,
+			"step": 1,
+			"default": 4
+		},
+		{
+			"type": "select",
+			"id": "columns_mobile",
+			"label": "Columns on mobile",
+			"options": [
+				{ "value": "1", "label": "1" },
+				{ "value": "2", "label": "2" }
+			],
+			"default": "2"
+		},
+		{
+			"type": "range",
+			"id": "collections_per_page",
+			"label": "Collections per page",
+			"min": 4,
+			"max": 48,
+			"step": 4,
+			"default": 24
+		},
+		{
+			"type": "text",
+			"id": "empty_message",
+			"label": "Empty state message",
+			"default": "No collections found."
+		}
+	],
+	"presets": [
+		{
+			"name": "Collection list"
+		}
+	]
+}
+{% endschema %}
