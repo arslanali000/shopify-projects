@@ -184,5 +184,14 @@
         "label": "YouTube"
       }
     ]
+  },{
+    "name": "Menus",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "menu_main",
+        "label": "Main menu"
+      }
+    ]
   }
 ]

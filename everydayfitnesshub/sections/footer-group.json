@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "quicklinks": {
+          "type": "menu_column",
+          "settings": {
+            "heading": "Quick links",
+            "menu": "footer-menu"
+          }
+        },
+        "policies": {
+          "type": "menu_column",
+          "settings": {
+            "heading": "Our policies",
+            "menu": "our-policies"
+          }
+        }
+      },
+      "block_order": [
+        "quicklinks",
+        "policies"
+      ],
+      "settings": {
+        "footer_logo": "shopify://shop_images/logo_b145c9e6-bf3c-4b07-b58f-95525c365dfe.png",
+        "footer_description": "Everyday Fitness Hub is your go-to destination for all things fitness. We provide high-quality fitness equipment, accessories, and apparel to help you achieve your health and wellness goals. Our mission is to empower individuals to lead active lifestyles and embrace the benefits of regular exercise."
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}
