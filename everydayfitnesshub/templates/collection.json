@@ -17,15 +17,6 @@
         "columns_tablet": 2,
         "columns_mobile": 1,
         "image_ratio": "1-1",
-        "enable_filtering": false,
-        "filter_type": "horizontal",
-        "enable_sorting": false,
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "show_quick_add": false,
-        "show_swatches": false,
-        "enable_quick_add": false,
         "padding_top": 20,
         "padding_bottom": 20
       }
